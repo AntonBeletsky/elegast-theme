@@ -1,19 +1,17 @@
-/* ==========================================================================
-   ELEGAST THEME SOURCE
-   Bootstrap 5.3.9 is imported as the component and utility foundation.
-   This file contains Elegast design tokens, theme styling, and documented
-   compatibility workarounds. Build with the adjacent build.bat.
-   ========================================================================== */
+// Elegast standalone Bootstrap 5 theme.
+// Bootstrap core is imported unchanged; theme tokens and component corrections live here.
+// Build with the adjacent build.bat (Bootstrap is pinned to 5.3.9).
 
-/* ==========================================================================
-   1. BOOTSTRAP FUNCTIONS AND DESIGN TOKENS
-   Set Sass values before Bootstrap generates its CSS.
-   ========================================================================== */
-@use "sass:map";
+// Use Nunito Sans as the primary typeface, with a system stack as the offline fallback.
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;500;600;700&display=swap");
 
+// ============================================================================
+// 1. SASS FUNCTIONS AND ELEGAST DESIGN TOKENS
+// Palette, typography, and Bootstrap variable overrides precede component generation.
+// ============================================================================
 @import "bootstrap/scss/functions";
 
-/* Core palette retained from the Elegast direction. */
+// Elegast palette: restrained neutrals and clear status hues.
 $white: #fff;
 $gray-100: #f8f9fa;
 $gray-200: #f7f7f9;
@@ -37,7 +35,8 @@ $green: #4bbf73;
 $teal: #20c997;
 $cyan: #1f9bcf;
 
-/* Semantic colors generate Bootstrap's standard button, link, and status classes. */
+// Keep a black primary and clear status colors. Secondary is a readable text color;
+// the secondary button is styled separately to retain a pale button surface.
 $primary: $black;
 $secondary: #6c757d;
 $success: $green;
@@ -46,6 +45,8 @@ $warning: $yellow;
 $danger: $red;
 $light: $gray-100;
 $dark: $gray-800;
+
+// Bootstrap uses this threshold to choose foreground colors for generated variants.
 $min-contrast-ratio: 4.5;
 $color-contrast-dark: $gray-900;
 $color-contrast-light: $white;
@@ -53,7 +54,8 @@ $color-contrast-light: $white;
 $enable-dark-mode: true;
 $enable-rounded: false;
 
-/* Typography: compact body copy and a restrained heading scale. */
+$body-bg: $white;
+$body-color: $gray-700;
 $font-family-sans-serif: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 $font-size-base: .9375rem;
 $font-weight-normal: 400;
@@ -68,54 +70,27 @@ $h4-font-size: 1.25rem;
 $h5-font-size: 1rem;
 $h6-font-size: .875rem;
 
-/* Keep border geometry stable across solid, outline, and grouped controls. */
+// Keep compact controls while giving solid and outline buttons
+// identical border geometry and keeping Bootstrap's normal control states intact.
 $input-btn-border-width: 1px;
 $input-btn-padding-y: .5625rem;
 $input-btn-padding-x: 1.125rem;
 $input-btn-padding-y-sm: .375rem;
 $input-btn-padding-x-sm: .75rem;
-$input-btn-padding-y-lg: .75rem;
+$input-btn-padding-y-lg: 1.25rem;
 $input-btn-padding-x-lg: 1.5rem;
 $btn-font-weight: 500;
 $btn-line-height: 1.5;
 $input-line-height: 1.5;
+$input-bg: $gray-200;
+$input-disabled-bg: $gray-300;
+$input-placeholder-color: #626a70;
+$input-border-color: #888;
+$input-focus-border-color: $gray-700;
+$form-select-disabled-color: $gray-600;
+$form-select-disabled-bg: $input-disabled-bg;
 
-/* Runtime Bootstrap variables make forms adapt to page and nested color modes.
-   The same input surface also paints Bootstrap's floating-textarea label patch. */
-$input-bg: var(--bs-secondary-bg);
-$input-color: var(--bs-body-color);
-$input-border-color: var(--elegast-control-border-color);
-$input-disabled-color: var(--bs-tertiary-color);
-$input-disabled-bg: var(--bs-tertiary-bg);
-$input-disabled-border-color: var(--elegast-control-border-color);
-$input-focus-bg: var(--bs-secondary-bg);
-$input-focus-color: var(--bs-body-color);
-$input-focus-border-color: var(--bs-primary);
-$input-focus-box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .25);
-$input-placeholder-color: var(--bs-secondary-color);
-$form-select-color: var(--bs-body-color);
-$form-select-bg: var(--bs-secondary-bg);
-$form-select-border-color: var(--elegast-control-border-color);
-$form-select-focus-border-color: var(--bs-primary);
-$form-select-disabled-color: var(--bs-tertiary-color);
-$form-select-disabled-bg: var(--bs-tertiary-bg);
-$form-select-disabled-border-color: var(--elegast-control-border-color);
-$form-select-indicator-color: $gray-800;
-
-/* Apply the active primary tone to selected controls and components. */
-$component-active-color: var(--elegast-primary-contrast);
-$component-active-bg: var(--bs-primary);
-$form-check-input-checked-bg-color: var(--bs-primary);
-$form-check-input-checked-border-color: var(--bs-primary);
-$form-check-input-indeterminate-bg-color: var(--bs-primary);
-$form-check-input-indeterminate-border-color: var(--bs-primary);
-$form-range-thumb-bg: var(--bs-primary);
-$form-range-thumb-active-bg: var(--bs-primary);
-
-/* Component surfaces use the same neutral layer tokens in both color modes. */
-$table-border-color: var(--bs-border-color);
-$table-cell-padding-y: .75rem;
-$table-cell-padding-x: .75rem;
+$table-border-color: $gray-300;
 $navbar-padding-y: .5rem;
 $navbar-light-color: rgba($gray-900, .75);
 $navbar-light-hover-color: $gray-900;
@@ -123,54 +98,9 @@ $navbar-light-active-color: $gray-900;
 $pagination-border-color: transparent;
 $pagination-hover-border-color: $pagination-border-color;
 $pagination-disabled-border-color: $pagination-border-color;
-$card-bg: var(--bs-body-bg);
-$card-border-color: var(--bs-border-color);
-$card-cap-bg: var(--bs-secondary-bg);
-$dropdown-bg: var(--bs-body-bg);
-$dropdown-color: var(--bs-body-color);
-$dropdown-border-color: var(--bs-border-color);
-$dropdown-link-color: var(--bs-body-color);
-$dropdown-link-hover-color: var(--bs-emphasis-color);
-$dropdown-link-hover-bg: var(--bs-tertiary-bg);
-$dropdown-link-active-color: var(--elegast-primary-contrast);
-$dropdown-link-active-bg: var(--bs-primary);
-$accordion-color: var(--bs-body-color);
-$accordion-bg: var(--bs-body-bg);
-$accordion-border-color: var(--bs-border-color);
-$accordion-button-active-color: var(--bs-body-color);
-$accordion-button-active-bg: var(--bs-secondary-bg);
-$accordion-button-focus-box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .25);
-$list-group-color: var(--bs-body-color);
-$list-group-bg: var(--bs-body-bg);
-$list-group-border-color: var(--bs-border-color);
-$list-group-active-color: var(--elegast-primary-contrast);
-$list-group-active-bg: var(--bs-primary);
-$list-group-active-border-color: var(--bs-primary);
-$nav-pills-link-active-color: var(--elegast-primary-contrast);
-$nav-pills-link-active-bg: var(--bs-primary);
-$progress-bg: var(--bs-tertiary-bg);
-$progress-bar-color: var(--elegast-primary-contrast);
-$progress-bar-bg: var(--bs-primary);
-$modal-content-color: var(--bs-body-color);
-$modal-content-bg: var(--bs-secondary-bg);
-$modal-content-border-color: var(--bs-border-color);
-$modal-header-border-color: var(--bs-border-color);
-$offcanvas-color: var(--bs-body-color);
-$offcanvas-bg-color: var(--bs-secondary-bg);
-$offcanvas-border-color: var(--bs-border-color);
-$popover-bg: var(--bs-secondary-bg);
-$popover-border-color: var(--bs-border-color);
-$popover-header-bg: var(--bs-tertiary-bg);
-$popover-header-color: var(--bs-body-color);
-$popover-body-color: var(--bs-body-color);
-$toast-color: var(--bs-body-color);
-$toast-background-color: var(--bs-secondary-bg);
-$toast-border-color: var(--bs-border-color);
-$toast-header-color: var(--bs-secondary-color);
-$toast-header-background-color: var(--bs-tertiary-bg);
-$toast-header-border-color: var(--bs-border-color);
+$popover-header-bg: transparent;
+$toast-header-background-color: transparent;
 
-/* Light and dark navbar icons stay in CSS variables for nested mode support. */
 @mixin elegast-navbar-ink($ink) {
   $icon-rgb: to-rgb($ink);
 
@@ -184,30 +114,35 @@ $toast-header-border-color: var(--bs-border-color);
   --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28#{$icon-rgb}, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
-/* Nunito Sans has a local system fallback when Google Fonts is unavailable. */
-@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;500;600;700&display=swap");
-
-/* ==========================================================================
-   2. BOOTSTRAP 5 FOUNDATION
-   The pinned Bootstrap entry point provides all standard components/utilities.
-   ========================================================================== */
+// Compile the full Bootstrap component and utility set from the pinned package.
+// ============================================================================
+// 2. BOOTSTRAP FOUNDATION
+// Compile all components and utilities from the pinned Bootstrap package.
+// ============================================================================
 @import "bootstrap/scss/bootstrap";
 
-/* ==========================================================================
-   3. ELEGAST COLOR MODES
-   Standard Bootstrap variables switch surfaces, text, borders, and links.
-   Apply data-bs-theme on html or on any component container.
-   ========================================================================== */
+// Light theme semantic tokens. Bootstrap's color-mode attribute can be placed on
+// <html> or on a component, including a dropdown, navbar, or modal.
+// ============================================================================
+// 3. LIGHT COLOR-MODE TOKENS
+// Runtime values coordinate the light surfaces and semantic colors.
+// ============================================================================
 :root,
 [data-bs-theme="light"] {
   color-scheme: light;
 
   --elegast-primary-contrast: #{$white};
   --elegast-primary-contrast-rgb: 255, 255, 255;
-  --elegast-control-border-color: #888;
+  --elegast-input-bg: #{$gray-200};
+  --elegast-navbar-color: rgba(26, 26, 26, .75);
+  --elegast-navbar-hover-color: #{$gray-900};
+  --elegast-navbar-disabled-color: rgba(26, 26, 26, .35);
+  --elegast-navbar-active-color: #{$gray-900};
+  --elegast-navbar-brand-color: #{$gray-900};
+  --elegast-navbar-brand-hover-color: #000;
+  --elegast-navbar-toggler-border-color: rgba(26, 26, 26, .2);
   --elegast-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2826, 26, 26, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-  --elegast-primary-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-
+  --elegast-primary-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
   --elegast-primary-button-color: #{$white};
   --elegast-primary-button-bg: #{$black};
   --elegast-primary-button-border: #{$black};
@@ -221,7 +156,6 @@ $toast-header-border-color: var(--bs-border-color);
   --elegast-primary-button-disabled-bg: #{$gray-300};
   --elegast-primary-button-disabled-border: #{$gray-300};
   --elegast-primary-button-focus-rgb: 0, 0, 0;
-
   --elegast-secondary-button-color: #{$gray-900};
   --elegast-secondary-button-bg: #{$white};
   --elegast-secondary-button-border: #888;
@@ -234,8 +168,6 @@ $toast-header-border-color: var(--bs-border-color);
   --elegast-secondary-button-disabled-color: #{$gray-700};
   --elegast-secondary-button-disabled-bg: #{$gray-100};
   --elegast-secondary-button-disabled-border: #{$gray-400};
-  --elegast-secondary-button-focus-rgb: 108, 117, 125;
-
   --elegast-outline-primary-color: #{$gray-900};
   --elegast-outline-primary-border: #{$gray-900};
   --elegast-outline-primary-hover-color: #{$white};
@@ -245,7 +177,6 @@ $toast-header-border-color: var(--bs-border-color);
   --elegast-outline-primary-active-bg: #{$gray-800};
   --elegast-outline-primary-active-border: #{$gray-800};
   --elegast-outline-primary-focus-rgb: 0, 0, 0;
-
   --elegast-outline-secondary-color: #{$gray-700};
   --elegast-outline-secondary-border: #888;
   --elegast-outline-secondary-hover-color: #{$gray-900};
@@ -254,21 +185,19 @@ $toast-header-border-color: var(--bs-border-color);
   --elegast-outline-secondary-active-color: #{$gray-900};
   --elegast-outline-secondary-active-bg: #{$gray-300};
   --elegast-outline-secondary-active-border: #888;
-  --elegast-outline-secondary-focus-rgb: 108, 117, 125;
-
   --elegast-table-primary-color: #{$gray-900};
   --elegast-table-primary-bg: #ccc;
   --elegast-table-primary-border: #aaa;
   --elegast-table-primary-striped-bg: #c3c3c3;
   --elegast-table-primary-active-bg: #bbb;
   --elegast-table-primary-hover-bg: #b8b8b8;
-
   --elegast-form-check-bg: #{$gray-200};
-  --elegast-form-check-check-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
-  --elegast-form-check-radio-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23fff'/%3e%3c/svg%3e");
-  --elegast-form-check-indeterminate-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/%3e%3c/svg%3e");
-  --elegast-form-switch-checked-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%28255, 255, 255, 0.9%29'/%3e%3c/svg%3e");
-
+  --elegast-form-check-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+  --elegast-form-radio-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23fff'/%3e%3c/svg%3e");
+  --elegast-form-indeterminate-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/%3e%3c/svg%3e");
+  --elegast-form-switch-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%28255, 255, 255, 0.9%29'/%3e%3c/svg%3e");
+  --elegast-control-focus-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .25);
+  --elegast-range-focus-shadow: 0 0 0 1px var(--bs-body-bg), 0 0 0 .25rem rgba(var(--bs-primary-rgb), .25);
   --elegast-success-text: #2f7048;
   --elegast-success-text-rgb: 47, 112, 72;
   --elegast-info-text: #176b8a;
@@ -294,47 +223,35 @@ $toast-header-border-color: var(--bs-border-color);
   --bs-tertiary-bg-rgb: 248, 249, 250;
   --bs-border-color: #{$gray-400};
   --bs-border-color-translucent: rgba(26, 26, 26, .2);
-
-  --bs-primary: #{$black};
-  --bs-primary-rgb: 0, 0, 0;
   --bs-primary-text-emphasis: #{$gray-900};
   --bs-primary-bg-subtle: #f2f2f2;
   --bs-primary-border-subtle: #{$gray-500};
-
   --bs-link-color: #{$gray-800};
   --bs-link-color-rgb: 52, 58, 64;
   --bs-link-hover-color: #{$gray-900};
   --bs-link-hover-color-rgb: 26, 26, 26;
-  --bs-focus-ring-color: rgba(0, 0, 0, .25);
-
-  --bs-navbar-color: rgba(26, 26, 26, .75);
-  --bs-navbar-hover-color: #{$gray-900};
-  --bs-navbar-disabled-color: rgba(26, 26, 26, .35);
-  --bs-navbar-active-color: #{$gray-900};
-  --bs-navbar-brand-color: #{$gray-900};
-  --bs-navbar-brand-hover-color: #000;
-  --bs-navbar-toggler-border-color: rgba(26, 26, 26, .2);
-  --bs-navbar-toggler-icon-bg: var(--elegast-navbar-toggler-icon-bg);
-
-  --bs-success-text-emphasis: #2f7048;
-  --bs-info-text-emphasis: #176b8a;
-  --bs-warning-text-emphasis: #7a5000;
-  --bs-danger-text-emphasis: #b02a37;
-  --bs-form-valid-color: #2f7048;
-  --bs-form-valid-border-color: #2f7048;
-  --bs-form-invalid-color: #b02a37;
-  --bs-form-invalid-border-color: #b02a37;
 }
 
+// Dark mode is a coordinated neutral palette. The primary token becomes a light
+// neutral so text, backgrounds, borders, links, and active states remain visible.
+// ============================================================================
+// 4. DARK COLOR-MODE TOKENS
+// ============================================================================
 [data-bs-theme="dark"] {
   color-scheme: dark;
 
   --elegast-primary-contrast: #{$gray-900};
   --elegast-primary-contrast-rgb: 26, 26, 26;
-  --elegast-control-border-color: #6c757d;
+  --elegast-input-bg: #{$gray-800};
+  --elegast-navbar-color: rgba(233, 236, 239, .8);
+  --elegast-navbar-hover-color: #{$white};
+  --elegast-navbar-disabled-color: rgba(233, 236, 239, .45);
+  --elegast-navbar-active-color: #{$white};
+  --elegast-navbar-brand-color: #{$white};
+  --elegast-navbar-brand-hover-color: #{$white};
+  --elegast-navbar-toggler-border-color: rgba(255, 255, 255, .25);
   --elegast-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28233, 236, 239, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-  --elegast-primary-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3e%3cpath stroke='rgba%2826, 26, 26, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-
+  --elegast-primary-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2826, 26, 26, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
   --elegast-primary-button-color: #{$gray-900};
   --elegast-primary-button-bg: #{$gray-500};
   --elegast-primary-button-border: #{$gray-500};
@@ -348,7 +265,6 @@ $toast-header-border-color: var(--bs-border-color);
   --elegast-primary-button-disabled-bg: #{$gray-600};
   --elegast-primary-button-disabled-border: #{$gray-600};
   --elegast-primary-button-focus-rgb: 173, 181, 189;
-
   --elegast-secondary-button-color: #{$gray-100};
   --elegast-secondary-button-bg: #{$gray-800};
   --elegast-secondary-button-border: #{$gray-600};
@@ -361,8 +277,6 @@ $toast-header-border-color: var(--bs-border-color);
   --elegast-secondary-button-disabled-color: #{$gray-500};
   --elegast-secondary-button-disabled-bg: #{$gray-800};
   --elegast-secondary-button-disabled-border: #{$gray-700};
-  --elegast-secondary-button-focus-rgb: 173, 181, 189;
-
   --elegast-outline-primary-color: #{$gray-500};
   --elegast-outline-primary-border: #{$gray-500};
   --elegast-outline-primary-hover-color: #{$gray-900};
@@ -372,7 +286,6 @@ $toast-header-border-color: var(--bs-border-color);
   --elegast-outline-primary-active-bg: #{$gray-400};
   --elegast-outline-primary-active-border: #{$gray-400};
   --elegast-outline-primary-focus-rgb: 173, 181, 189;
-
   --elegast-outline-secondary-color: #{$gray-400};
   --elegast-outline-secondary-border: #{$gray-600};
   --elegast-outline-secondary-hover-color: #{$gray-900};
@@ -381,29 +294,19 @@ $toast-header-border-color: var(--bs-border-color);
   --elegast-outline-secondary-active-color: #{$gray-900};
   --elegast-outline-secondary-active-bg: #{$gray-500};
   --elegast-outline-secondary-active-border: #{$gray-500};
-  --elegast-outline-secondary-focus-rgb: 173, 181, 189;
-
   --elegast-table-primary-color: #{$gray-100};
   --elegast-table-primary-bg: #{$gray-800};
   --elegast-table-primary-border: #{$gray-600};
   --elegast-table-primary-striped-bg: #3d4349;
   --elegast-table-primary-active-bg: #{$gray-600};
   --elegast-table-primary-hover-bg: #495057;
-
   --elegast-form-check-bg: #272a2d;
-  --elegast-form-check-check-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%231a1a1a' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
-  --elegast-form-check-radio-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%231a1a1a'/%3e%3c/svg%3e");
-  --elegast-form-check-indeterminate-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%231a1a1a' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/%3e%3c/svg%3e");
-  --elegast-form-switch-checked-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%2826, 26, 26, 0.9%29'/%3e%3c/svg%3e");
-
-  --elegast-success-text: #8fd4a8;
-  --elegast-success-text-rgb: 143, 212, 168;
-  --elegast-info-text: #8ad6ed;
-  --elegast-info-text-rgb: 138, 214, 237;
-  --elegast-warning-text: #f4c875;
-  --elegast-warning-text-rgb: 244, 200, 117;
-  --elegast-danger-text: #f0a09d;
-  --elegast-danger-text-rgb: 240, 160, 157;
+  --elegast-form-check-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%231a1a1a' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+  --elegast-form-radio-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%231a1a1a'/%3e%3c/svg%3e");
+  --elegast-form-indeterminate-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%231a1a1a' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/%3e%3c/svg%3e");
+  --elegast-form-switch-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%2826, 26, 26, 0.9%29'/%3e%3c/svg%3e");
+  --elegast-control-focus-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .4);
+  --elegast-range-focus-shadow: 0 0 0 1px var(--bs-body-bg), 0 0 0 .25rem rgba(var(--bs-primary-rgb), .4);
 
   --bs-body-bg: #{$gray-900};
   --bs-body-bg-rgb: 26, 26, 26;
@@ -421,43 +324,36 @@ $toast-header-border-color: var(--bs-border-color);
   --bs-tertiary-bg-rgb: 52, 58, 64;
   --bs-border-color: #{$gray-600};
   --bs-border-color-translucent: rgba(255, 255, 255, .28);
-
   --bs-primary: #{$gray-500};
   --bs-primary-rgb: 173, 181, 189;
   --bs-primary-text-emphasis: #{$gray-100};
   --bs-primary-bg-subtle: #{$gray-800};
   --bs-primary-border-subtle: #{$gray-600};
-
+  --elegast-success-text: #8fd4a8;
+  --elegast-success-text-rgb: 143, 212, 168;
+  --elegast-info-text: #8ad6ed;
+  --elegast-info-text-rgb: 138, 214, 237;
+  --elegast-warning-text: #f4c875;
+  --elegast-warning-text-rgb: 244, 200, 117;
+  --elegast-danger-text: #f0a09d;
+  --elegast-danger-text-rgb: 240, 160, 157;
   --bs-link-color: #{$gray-500};
   --bs-link-color-rgb: 173, 181, 189;
   --bs-link-hover-color: #{$gray-100};
   --bs-link-hover-color-rgb: 248, 249, 250;
   --bs-focus-ring-color: rgba(248, 249, 250, .4);
-
-  --bs-navbar-color: rgba(233, 236, 239, .8);
-  --bs-navbar-hover-color: #{$white};
-  --bs-navbar-disabled-color: rgba(233, 236, 239, .45);
-  --bs-navbar-active-color: #{$white};
-  --bs-navbar-brand-color: #{$white};
-  --bs-navbar-brand-hover-color: #{$white};
-  --bs-navbar-toggler-border-color: rgba(255, 255, 255, .25);
-  --bs-navbar-toggler-icon-bg: var(--elegast-navbar-toggler-icon-bg);
-
-  --bs-success-text-emphasis: #8fd4a8;
-  --bs-info-text-emphasis: #8ad6ed;
-  --bs-warning-text-emphasis: #f4c875;
-  --bs-danger-text-emphasis: #f0a09d;
-
   --bs-form-valid-color: #8fd4a8;
   --bs-form-valid-border-color: #8fd4a8;
   --bs-form-invalid-color: #f0a09d;
   --bs-form-invalid-border-color: #f0a09d;
 }
 
-/* ==========================================================================
-   4. TYPOGRAPHY AND LINKS
-   Keep headings expressive while ordinary copy uses the compact base size.
-   ========================================================================== */
+
+
+// Keep typography compact without excessive letter spacing on paragraphs and tables.
+// ============================================================================
+// 5. TYPOGRAPHY AND LINKS
+// ============================================================================
 body {
   letter-spacing: normal;
 }
@@ -487,11 +383,9 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
-/* ==========================================================================
-   5. NAVIGATION
-   Base navbar variables cover ordinary bars; background utility variants get
-   a foreground and toggler icon with matching contrast.
-   ========================================================================== */
+// ============================================================================
+// 6. NAVIGATION
+// ============================================================================
 .navbar {
   font-size: $font-size-sm;
   font-weight: 600;
@@ -508,19 +402,32 @@ a:hover {
   margin-right: 1.25rem;
 }
 
-.navbar-light {
+.navbar:not(.navbar-light):not(.navbar-dark):not([data-bs-theme]):not([class*="bg-"]),
+.navbar.bg-body:not([data-bs-theme]),
+.navbar.bg-body-tertiary:not([data-bs-theme]) {
+  --bs-navbar-color: var(--elegast-navbar-color);
+  --bs-navbar-hover-color: var(--elegast-navbar-hover-color);
+  --bs-navbar-disabled-color: var(--elegast-navbar-disabled-color);
+  --bs-navbar-active-color: var(--elegast-navbar-active-color);
+  --bs-navbar-brand-color: var(--elegast-navbar-brand-color);
+  --bs-navbar-brand-hover-color: var(--elegast-navbar-brand-hover-color);
+  --bs-navbar-toggler-border-color: var(--elegast-navbar-toggler-border-color);
+  --bs-navbar-toggler-icon-bg: var(--elegast-navbar-toggler-icon-bg);
+}
+
+.navbar-light:not([data-bs-theme]) {
   @include elegast-navbar-ink($gray-900);
 }
 
-.navbar-dark {
+.navbar-dark:not([data-bs-theme]) {
   @include elegast-navbar-ink($white);
 }
 
-.navbar.bg-white {
+.navbar.bg-white:not([data-bs-theme]) {
   @include elegast-navbar-ink($gray-900);
 }
 
-.navbar.bg-primary {
+.navbar.bg-primary:not([data-bs-theme]) {
   --bs-navbar-color: rgba(var(--elegast-primary-contrast-rgb), .75);
   --bs-navbar-hover-color: var(--elegast-primary-contrast);
   --bs-navbar-disabled-color: rgba(var(--elegast-primary-contrast-rgb), .4);
@@ -532,20 +439,25 @@ a:hover {
 
 @each $name, $value in $theme-colors {
   @if $name != "primary" {
-    .navbar.bg-#{$name} {
+    .navbar.bg-#{$name}:not([data-bs-theme]) {
       @include elegast-navbar-ink(color-contrast($value));
     }
   }
 }
 
-/* ==========================================================================
-   6. BUTTONS
-   Every variant shares Bootstrap's 1px geometry and native state behavior.
-   ========================================================================== */
+
+
+// ============================================================================
+// 7. BUTTONS
+// Bootstrap state variables keep hover, active, disabled, and grouped buttons aligned.
+// ============================================================================
+// Shared CSS-variable button API means :hover, :active, :disabled, .btn-check,
+// and button groups continue to use Bootstrap's native state machinery.
 .btn {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: .04em;
+  --bs-btn-border-width: 1px;
 }
 
 .btn-sm {
@@ -581,7 +493,6 @@ a:hover {
   --bs-btn-disabled-color: var(--elegast-secondary-button-disabled-color);
   --bs-btn-disabled-bg: var(--elegast-secondary-button-disabled-bg);
   --bs-btn-disabled-border-color: var(--elegast-secondary-button-disabled-border);
-  --bs-btn-focus-shadow-rgb: var(--elegast-secondary-button-focus-rgb);
 }
 
 .btn-light {
@@ -612,42 +523,65 @@ a:hover {
   --bs-btn-active-color: var(--elegast-outline-secondary-active-color);
   --bs-btn-active-bg: var(--elegast-outline-secondary-active-bg);
   --bs-btn-active-border-color: var(--elegast-outline-secondary-active-border);
-  --bs-btn-focus-shadow-rgb: var(--elegast-outline-secondary-focus-rgb);
 }
 
-/* ==========================================================================
-   7. STATUS PALETTE
-   Outlined status buttons use readable text tones on neutral surfaces. Filled
-   status backgrounds keep Bootstrap's semantic palette.
-   ========================================================================== */
-@each $status in success, info, warning, danger {
-  $status-color: map.get($theme-colors, $status);
 
-  .btn-outline-#{$status} {
-    --bs-btn-color: var(--elegast-#{$status}-text);
-    --bs-btn-border-color: var(--elegast-#{$status}-text);
-    --bs-btn-hover-color: #{color-contrast($status-color)};
-    --bs-btn-hover-bg: #{$status-color};
-    --bs-btn-hover-border-color: #{$status-color};
-    --bs-btn-active-color: #{color-contrast($status-color)};
-    --bs-btn-active-bg: #{$status-color};
-    --bs-btn-active-border-color: #{$status-color};
-    --bs-btn-disabled-color: var(--elegast-#{$status}-text);
-    --bs-btn-disabled-border-color: var(--elegast-#{$status}-text);
-  }
+
+
+
+
+
+
+
+
+
+
+
+// ============================================================================
+// 8. FORMS AND CONTROLS
+// ============================================================================
+.form-control,
+.form-select {
+  color: var(--bs-body-color);
+  background-color: var(--elegast-input-bg);
+  border-color: #888;
 }
 
-@each $name, $value in $theme-colors {
-  .badge.bg-#{$name},
-  .progress-bar.bg-#{$name} {
-    color: color-contrast($value);
-  }
+.form-control::placeholder,
+.form-control-plaintext::placeholder {
+  color: var(--bs-secondary-color);
+  opacity: 1;
 }
 
-/* ==========================================================================
-   8. FORMS AND INPUTS
-   Input surfaces and focus states come from the pre-import Sass tokens above.
-   ========================================================================== */
+.form-floating > label {
+  color: var(--bs-secondary-color);
+}
+
+
+
+.form-control:disabled,
+.form-control[readonly],
+.form-select:disabled {
+  color: var(--bs-tertiary-color);
+  background-color: var(--bs-secondary-bg);
+}
+
+.input-group-text {
+  color: var(--bs-secondary-color);
+  background-color: var(--bs-tertiary-bg);
+  border-color: #888;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--bs-primary);
+  box-shadow: var(--elegast-control-focus-shadow);
+}
+
+
+
+// Checkboxes, radios, switches, and range controls.
 .form-check-input {
   --bs-form-check-bg: var(--elegast-form-check-bg);
 }
@@ -659,47 +593,185 @@ a:hover {
 }
 
 .form-check-input:checked[type="checkbox"] {
-  --bs-form-check-bg-image: var(--elegast-form-check-check-icon);
+  --bs-form-check-bg-image: var(--elegast-form-check-icon);
 }
 
 .form-check-input:checked[type="radio"] {
-  --bs-form-check-bg-image: var(--elegast-form-check-radio-icon);
+  --bs-form-check-bg-image: var(--elegast-form-radio-icon);
 }
 
 .form-check-input[type="checkbox"]:indeterminate {
-  --bs-form-check-bg-image: var(--elegast-form-check-indeterminate-icon);
+  --bs-form-check-bg-image: var(--elegast-form-indeterminate-icon);
 }
 
 .form-switch .form-check-input:checked {
-  --bs-form-switch-bg: var(--elegast-form-switch-checked-icon);
+  --bs-form-switch-bg: var(--elegast-form-switch-icon);
 }
 
-/* ==========================================================================
-   9. TABLES
-   Bootstrap supplies responsive tables and .table-sm spacing from the Sass
-   tokens above, so no post-import table reset is needed here.
-   ========================================================================== */
+.form-range::-webkit-slider-thumb {
+  background-color: var(--bs-primary);
+}
 
-/* ==========================================================================
-   10. THEME WORKAROUNDS
-   Keep every unavoidable post-Bootstrap correction below this heading.
-   Each subsection states the Bootstrap mismatch, where it appears, and how the
-   following rule corrects it. Prefer Sass tokens and component variables above
-   whenever they solve the issue without selector-level overrides.
-   ========================================================================== */
+.form-range::-moz-range-thumb {
+  background-color: var(--bs-primary);
+}
 
-/* 10.1 Scoped color modes: data-bs-theme changes variables, but inherited text
-   color still comes from an outer ancestor. Apply the local body color to the
-   mode container so plain text fits inside nested cards, menus, and dialogs. */
+.form-range:focus::-webkit-slider-thumb {
+  box-shadow: var(--elegast-range-focus-shadow);
+}
+
+.form-range:focus::-moz-range-thumb {
+  box-shadow: var(--elegast-range-focus-shadow);
+}
+
+// ============================================================================
+// 9. SURFACES AND COMPONENTS
+// Cards, menus, accordions, lists, progress indicators, and overlays.
+// ============================================================================
+.card {
+  --bs-card-bg: var(--bs-body-bg);
+  --bs-card-border-color: var(--bs-border-color);
+  --bs-card-cap-bg: var(--bs-secondary-bg);
+}
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--bs-body-bg);
+  --bs-dropdown-color: var(--bs-body-color);
+  --bs-dropdown-border-color: var(--bs-border-color);
+  --bs-dropdown-link-color: var(--bs-body-color);
+  --bs-dropdown-link-hover-color: var(--bs-emphasis-color);
+  --bs-dropdown-link-hover-bg: var(--bs-tertiary-bg);
+  --bs-dropdown-link-active-bg: var(--bs-primary);
+  --bs-dropdown-link-active-color: var(--elegast-primary-contrast);
+}
+
+.accordion {
+  --bs-accordion-color: var(--bs-body-color);
+  --bs-accordion-bg: var(--bs-body-bg);
+  --bs-accordion-border-color: var(--bs-border-color);
+  --bs-accordion-active-color: var(--bs-body-color);
+  --bs-accordion-active-bg: var(--bs-secondary-bg);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .25);
+}
+
+.list-group {
+  --bs-list-group-color: var(--bs-body-color);
+  --bs-list-group-bg: var(--bs-body-bg);
+  --bs-list-group-border-color: var(--bs-border-color);
+  --bs-list-group-active-color: var(--elegast-primary-contrast);
+  --bs-list-group-active-bg: var(--bs-primary);
+  --bs-list-group-active-border-color: var(--bs-primary);
+}
+
+.nav-pills {
+  --bs-nav-pills-link-active-color: var(--elegast-primary-contrast);
+  --bs-nav-pills-link-active-bg: var(--bs-primary);
+}
+
+.progress {
+  --bs-progress-bg: var(--bs-tertiary-bg);
+}
+
+
+
+.pagination {
+  --bs-pagination-active-color: var(--elegast-primary-contrast);
+  --bs-pagination-active-bg: var(--bs-primary);
+  --bs-pagination-active-border-color: var(--bs-primary);
+}
+
+.progress-bar {
+  background-color: var(--bs-primary);
+  color: var(--elegast-primary-contrast);
+}
+
+.modal-content,
+.offcanvas,
+.toast,
+.popover {
+  color: var(--bs-body-color);
+  background-color: var(--bs-secondary-bg);
+  border-color: var(--bs-border-color);
+}
+
+.modal-content {
+  --bs-modal-bg: var(--bs-secondary-bg);
+  --bs-modal-color: var(--bs-body-color);
+  --bs-modal-border-color: var(--bs-border-color);
+}
+
+.offcanvas {
+  --bs-offcanvas-bg: var(--bs-secondary-bg);
+  --bs-offcanvas-color: var(--bs-body-color);
+  --bs-offcanvas-border-color: var(--bs-border-color);
+}
+
+.toast {
+  --bs-toast-bg: var(--bs-secondary-bg);
+  --bs-toast-color: var(--bs-body-color);
+  --bs-toast-border-color: var(--bs-border-color);
+  --bs-toast-header-bg: var(--bs-tertiary-bg);
+}
+
+.popover {
+  --bs-popover-bg: var(--bs-secondary-bg);
+  --bs-popover-body-color: var(--bs-body-color);
+  --bs-popover-header-bg: var(--bs-tertiary-bg);
+  --bs-popover-header-color: var(--bs-body-color);
+  --bs-popover-border-color: var(--bs-border-color);
+}
+
+.modal-header,
+.modal-footer,
+.toast-header,
+.popover-header {
+  border-color: var(--bs-border-color);
+}
+
+// ============================================================================
+// 10. TABLES AND DATA
+// Keep tables roomy while preserving Bootstrap's standard .table-sm.
+.table > :not(caption) > * > * {
+  padding: .75rem;
+}
+
+.table-sm > :not(caption) > * > * {
+  padding: .25rem;
+}
+
+// ============================================================================
+// 11. POST-BOOTSTRAP WORKAROUNDS
+// Every remaining cascade correction is collected here. Each note names where
+// the Bootstrap mismatch occurs and what the following selector fixes.
+// Design values from the restored source are unchanged.
+// ============================================================================
+
+// 11.1 Local color-mode containers
+// Bootstrap changes CSS variables for nested data-bs-theme scopes, but a local
+// container does not reset inherited text color. This rule restores the active
+// body text color inside locally themed cards, menus, and dialogs.
+// CSS variables alone do not reset an inherited color on nested color-mode
+// containers. Reapply the scoped body color so plain text inside a local mode fits.
 [data-bs-theme="light"],
 [data-bs-theme="dark"] {
   color: var(--bs-body-color);
 }
 
-/* 10.2 Status text utilities: Bootstrap's generated .text-* and .link-* classes
-   use !important and one Sass status RGB value. That same RGB is also used by
-   filled status surfaces, so changing it globally would damage solid buttons and
-   badges. Use mode-specific readable foregrounds for text and links instead. */
+// 11.2 Fixed light background utilities
+// .bg-light and .bg-white paint a light surface but do not choose a foreground.
+// In a dark page, inherited light text can disappear on those surfaces. This
+// existing rule supplies the matching dark foreground.
+// These utility classes create literal light surfaces, so give their inherited
+// text a matching foreground in either page mode.
+.bg-light,
+.bg-white {
+  color: #{$gray-900};
+}
+
+// 11.3 Semantic text and link utilities
+// Bootstrap's .text-* and .link-* utilities use !important and their status RGB
+// is shared with filled backgrounds. These existing mode-specific colors keep
+// status copy readable without changing the solid button or badge palette.
 @each $status in success, info, warning, danger {
   .text-#{$status} {
     color: rgba(var(--elegast-#{$status}-text-rgb), var(--bs-text-opacity, 1)) !important;
@@ -711,20 +783,92 @@ a:hover {
     color: rgba(var(--elegast-#{$status}-text-rgb), var(--bs-link-opacity, 1)) !important;
     text-decoration-color: rgba(var(--elegast-#{$status}-text-rgb), var(--bs-link-underline-opacity, 1)) !important;
   }
+
+  .btn-outline-#{$status} {
+    --bs-btn-color: var(--elegast-#{$status}-text);
+    --bs-btn-border-color: var(--elegast-#{$status}-text);
+    --bs-btn-hover-color: var(--elegast-primary-contrast);
+    --bs-btn-hover-bg: var(--elegast-#{$status}-text);
+    --bs-btn-hover-border-color: var(--elegast-#{$status}-text);
+    --bs-btn-active-color: var(--elegast-primary-contrast);
+    --bs-btn-active-bg: var(--elegast-#{$status}-text);
+    --bs-btn-active-border-color: var(--elegast-#{$status}-text);
+    --bs-btn-disabled-color: var(--elegast-#{$status}-text);
+    --bs-btn-disabled-border-color: var(--elegast-#{$status}-text);
+  }
 }
 
-/* 10.3 Runtime primary contrast: Bootstrap calculates these foreground colors
-   from the Sass-time primary. Elegast changes primary from black in light mode to
-   pale gray in dark mode. Keep primary text badges and progress bars readable. */
+.text-secondary,
+.text-muted {
+  color: rgba(var(--bs-secondary-color-rgb), var(--bs-text-opacity, 1)) !important;
+}
+
+.link-secondary,
+.link-secondary:hover,
+.link-secondary:focus {
+  color: rgba(var(--bs-secondary-color-rgb), var(--bs-link-opacity, 1)) !important;
+  text-decoration-color: rgba(var(--bs-secondary-color-rgb), var(--bs-link-underline-opacity, 1)) !important;
+}
+
+.link-primary:hover,
+.link-primary:focus {
+  color: rgba(var(--bs-primary-rgb), var(--bs-link-opacity, 1)) !important;
+  text-decoration-color: rgba(var(--bs-primary-rgb), var(--bs-link-underline-opacity, 1)) !important;
+}
+
+// 11.4 Status badge and progress text
+// Sass computes badge/progress foregrounds once. These existing contrast values
+// keep text legible over each matching fixed semantic fill.
+@each $name, $value in $theme-colors {
+  .badge.bg-#{$name} {
+    color: color-contrast($value) !important;
+  }
+
+  .progress-bar.bg-#{$name} {
+    color: color-contrast($value) !important;
+  }
+}
+
+// 11.5 Primary runtime contrast
+// Bootstrap computes .text-bg-primary foreground at Sass time, while Elegast
+// changes primary between modes. This existing variable keeps labels, badges,
+// and progress bars readable after that switch.
 .text-bg-primary,
 .badge.bg-primary,
 .progress-bar.bg-primary {
   color: var(--elegast-primary-contrast) !important;
 }
 
-/* 10.4 Primary table variant: Bootstrap emits .table-primary colors from Sass
-   values, while Elegast primary changes with data-bs-theme. Rebind table row
-   states to the active mode so the base, striped, hover, and active colors agree. */
+// 11.6 Floating textarea surfaces
+// Bootstrap paints a pseudo-element behind a floated textarea label. Its
+// generated fill can remain light in dark mode. These existing rules use the
+// field and disabled surface colors for focused, filled, and disabled textareas.
+// Match Bootstrap's state-specific textarea label patch to the active surface.
+// The more specific Bootstrap selectors otherwise keep their compiled light fill.
+.form-floating > textarea:focus ~ label::after,
+.form-floating > textarea:not(:placeholder-shown) ~ label::after {
+  background-color: var(--elegast-input-bg);
+}
+
+.form-floating > textarea:disabled ~ label::after {
+  background-color: var(--bs-secondary-bg);
+}
+
+// 11.7 Focused form surfaces
+// Bootstrap compiles the focused form background from the light Sass value.
+// These existing rules apply the current mode's field surface and body text.
+// Bootstrap compiles a fixed light input-focus-bg. Reapply the active mode's
+// surface and text so focused controls stay readable in both color schemes.
+.form-control:focus,
+.form-select:focus {
+  color: var(--bs-body-color);
+  background-color: var(--elegast-input-bg);
+}
+
+// 11.8 Primary table variant
+// Bootstrap emits .table-primary colors from the Sass-time primary value.
+// Elegast changes primary at runtime, so these existing variables keep row text,
+// border, stripe, hover, and active states coordinated.
 .table-primary {
   --bs-table-color: var(--elegast-table-primary-color);
   --bs-table-bg: var(--elegast-table-primary-bg);
@@ -736,8 +880,3 @@ a:hover {
   --bs-table-hover-bg: var(--elegast-table-primary-hover-bg);
   --bs-table-hover-color: var(--elegast-table-primary-color);
 }
-
-/* Former selector patches have been removed: input focus color and surface now
-   follow Bootstrap runtime variables; floating-textarea label patches use the
-   same dynamic input background; focus shadows do not change the fixed 1px
-   border geometry; and .table-sm keeps Bootstrap's own compact spacing. */
