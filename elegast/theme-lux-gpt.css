@@ -12290,6 +12290,12 @@ a:hover {
   box-shadow: var(--elegast-control-focus-shadow);
 }
 
+.form-control:focus,
+.form-select:focus {
+  color: var(--bs-body-color);
+  background-color: var(--elegast-input-bg);
+}
+
 .form-check-input {
   --bs-form-check-bg: var(--elegast-form-check-bg);
 }

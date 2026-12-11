@@ -613,6 +613,14 @@ a:hover {
   box-shadow: var(--elegast-control-focus-shadow);
 }
 
+// Bootstrap compiles a fixed light input-focus-bg. Reapply the active mode's
+// surface and text so focused controls stay readable in both color schemes.
+.form-control:focus,
+.form-select:focus {
+  color: var(--bs-body-color);
+  background-color: var(--elegast-input-bg);
+}
+
 .form-check-input {
   --bs-form-check-bg: var(--elegast-form-check-bg);
 }
