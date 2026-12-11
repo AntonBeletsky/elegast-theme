@@ -515,9 +515,11 @@ document.documentElement.dataset.bsTheme = theme;</code></pre>
               <h3 class="h5">Toast notifications</h3>
               <div class="d-flex flex-wrap align-items-center gap-3">
                 <button id="showToastButton" class="btn btn-primary" type="button">Show toast</button>
-                <div class="toast show" id="demoToast" role="status" aria-live="polite" aria-atomic="true">
-                  <div class="toast-header"><span class="badge text-bg-success me-2">Saved</span><strong class="me-auto">Workspace</strong><small>Just now</small><button type="button" class="btn-close ms-2" data-bs-dismiss="toast" aria-label="Close"></button></div>
-                  <div class="toast-body">Your settings have been saved successfully.</div>
+                <div class="toast-container position-fixed top-0 end-0 p-3" aria-live="polite" aria-atomic="true">
+                  <div class="toast" id="demoToast" role="status">
+                    <div class="toast-header"><span class="badge text-bg-success me-2">Saved</span><strong class="me-auto">Workspace</strong><small>Just now</small><button type="button" class="btn-close ms-2" data-bs-dismiss="toast" aria-label="Close"></button></div>
+                    <div class="toast-body">Your settings have been saved successfully.</div>
+                  </div>
                 </div>
               </div>
             </div>
