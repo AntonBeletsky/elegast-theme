@@ -12266,8 +12266,13 @@ a:hover {
   color: var(--bs-secondary-color);
 }
 
-.form-floating > label::after {
+.form-floating > textarea:focus ~ label::after,
+.form-floating > textarea:not(:placeholder-shown) ~ label::after {
   background-color: var(--elegast-input-bg);
+}
+
+.form-floating > textarea:disabled ~ label::after {
+  background-color: var(--bs-secondary-bg);
 }
 
 .form-control:disabled,

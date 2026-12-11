@@ -587,10 +587,15 @@ a:hover {
   color: var(--bs-secondary-color);
 }
 
-// Match the floating-label patch to the control surface. Bootstrap keeps the
-// text gap but no longer paints a mismatched strip across controls in cards/modals.
-.form-floating > label::after {
+// Match Bootstrap's state-specific textarea label patch to the active surface.
+// The more specific Bootstrap selectors otherwise keep their compiled light fill.
+.form-floating > textarea:focus ~ label::after,
+.form-floating > textarea:not(:placeholder-shown) ~ label::after {
   background-color: var(--elegast-input-bg);
+}
+
+.form-floating > textarea:disabled ~ label::after {
+  background-color: var(--bs-secondary-bg);
 }
 
 .form-control:disabled,
