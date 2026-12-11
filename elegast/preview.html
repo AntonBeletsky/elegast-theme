@@ -602,6 +602,25 @@ document.documentElement.dataset.bsTheme = theme;</code></pre>
 
   <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
   <script>
+    const toastElement = document.getElementById("demoToast");
+    const showToast = () => {
+      if (!toastElement) return;
+      if (window.bootstrap?.Toast) {
+        window.bootstrap.Toast.getOrCreateInstance(toastElement).show();
+        return;
+      }
+
+      // Keep the preview's toast usable if the local Bootstrap bundle did not load.
+      toastElement.classList.add("show");
+    };
+    document.getElementById("showToastButton")?.addEventListener("click", showToast);
+    document.getElementById("showToastButtonBottom")?.addEventListener("click", showToast);
+    if (!window.bootstrap?.Toast) {
+      toastElement?.querySelector('[data-bs-dismiss="toast"]')?.addEventListener("click", () => {
+        toastElement.classList.remove("show");
+      });
+    }
+
     document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((element) => new bootstrap.Tooltip(element));
     document.querySelectorAll('[data-bs-toggle="popover"]').forEach((element) => new bootstrap.Popover(element));
     document.getElementById("checkIndeterminate").indeterminate = true;
@@ -614,9 +633,6 @@ document.documentElement.dataset.bsTheme = theme;</code></pre>
       });
     });
 
-    const showToast = () => bootstrap.Toast.getOrCreateInstance(document.getElementById("demoToast")).show();
-    document.getElementById("showToastButton").addEventListener("click", showToast);
-    document.getElementById("showToastButtonBottom").addEventListener("click", showToast);
   </script>
 </body>
 </html>
