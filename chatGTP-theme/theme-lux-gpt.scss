@@ -1,0 +1,601 @@
+// Lux + project fixes, rebuilt on the pinned Bootstrap/Bootswatch 5.3.3 sources.
+// Build from this directory after `npm install` with `npm run build`.
+
+// Keep the web-font import first in the emitted CSS. Bootswatch's own font
+// import is disabled below so it cannot emit a second copy after the styles.
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;500;600;700&display=swap");
+
+@import "bootstrap/scss/functions";
+@import "bootswatch/dist/lux/variables";
+
+// -----------------------------------------------------------------------------
+// Lux palette and the intentional project adjustments
+// -----------------------------------------------------------------------------
+
+// Preserve the black primary and Lux contrast calculation used by the existing
+// theme so its semantic component colors do not shift during the rebuild.
+$primary: $black;
+$secondary: $white;
+$min-contrast-ratio: 2.3;
+$primary-text-emphasis: $gray-900;
+$primary-bg-subtle: #f5f5f6;
+$primary-border-subtle: $gray-400;
+
+$enable-rounded: false;
+$body-color: $gray-700;
+$body-bg: $white;
+
+// Nunito Sans is loaded with these weights. Keeping the Sass weights aligned
+// prevents synthetic bolding and the too-light 300-weight body text from Lux.
+$font-weight-light: 200;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-size-base: 0.9375rem;
+$headings-font-weight: 500;
+$headings-color: inherit;
+
+// Compact controls, visible field borders, and matching solid/outline button
+// heights. The button border width is normalized after Bootswatch is imported.
+$input-btn-border-width: 1px;
+$input-btn-padding-y: 0.5625rem;
+$input-btn-padding-x: 1.125rem;
+$input-btn-padding-y-sm: 0.375rem;
+$input-btn-padding-x-sm: 0.75rem;
+$input-btn-padding-y-lg: 1.25rem;
+$input-btn-padding-x-lg: 1.5rem;
+$btn-font-weight: 400;
+$btn-line-height: 1.5;
+$input-line-height: 1.5;
+$input-bg: $gray-200;
+$input-disabled-bg: $gray-300;
+$input-group-addon-bg: $gray-300;
+$form-select-disabled-color: $gray-600;
+$form-select-disabled-bg: $input-disabled-bg;
+
+$table-border-color: rgba($black, 0.05);
+$navbar-padding-y: 0.5rem;
+$pagination-border-color: transparent;
+$pagination-hover-border-color: $pagination-border-color;
+$pagination-disabled-border-color: $pagination-border-color;
+
+$accordion-body-padding-y: 1rem;
+$accordion-body-padding-x: 0.75rem;
+$accordion-btn-padding-y: 0.75rem;
+$accordion-btn-padding-x: 1rem;
+
+// Bootstrap's native color mode uses these Sass variables to generate its dark
+// CSS custom properties. This replaces the old per-component hard-coded colors.
+$body-color-dark: $gray-100;
+$body-bg-dark: $gray-900;
+$body-secondary-color-dark: rgba($gray-200, 0.75);
+$body-secondary-bg-dark: $gray-800;
+$body-tertiary-color-dark: rgba($gray-300, 0.5);
+$body-tertiary-bg-dark: mix($gray-800, $gray-900, 50%);
+$body-emphasis-color-dark: $white;
+$border-color-dark: $gray-700;
+$border-color-translucent-dark: rgba($white, 0.15);
+$headings-color-dark: inherit;
+$link-color-dark: $gray-300;
+$link-hover-color-dark: $gray-100;
+$primary-text-emphasis-dark: $gray-100;
+$primary-bg-subtle-dark: $gray-800;
+$primary-border-subtle-dark: $gray-600;
+$secondary-text-emphasis-dark: $gray-300;
+$secondary-bg-subtle-dark: $gray-700;
+$secondary-border-subtle-dark: $gray-600;
+$form-select-indicator-color-dark: $gray-100;
+$form-switch-color-dark: rgba($white, 0.35);
+$accordion-icon-color-dark: $gray-300;
+$accordion-icon-active-color-dark: $gray-300;
+
+@import "bootstrap/scss/bootstrap";
+
+// The project imports Nunito Sans at the top of the file. Setting this to null
+// prevents Bootswatch from adding its own duplicate CSS @import here.
+$web-font-path: false;
+@import "bootswatch/dist/lux/bootswatch";
+
+// -----------------------------------------------------------------------------
+// Lux component styling and fixes retained from the project source
+// -----------------------------------------------------------------------------
+
+:root,
+[data-bs-theme="light"] {
+  --bs-primary-bg-subtle: #f5f5f6;
+  --bs-navbar-padding-y: 0.5rem;
+}
+
+body {
+  letter-spacing: 1px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+// Lux makes the semantic `secondary` palette white for buttons. Keep the
+// project's readable text behavior without changing that component palette.
+.text-secondary {
+  color: var(--bs-body-color) !important;
+}
+
+.navbar {
+  font-size: $font-size-sm;
+  font-weight: 600;
+  text-transform: uppercase;
+  --bs-navbar-padding-y: 0.5rem;
+
+  .navbar-nav > .nav-item {
+    margin-inline: 0.5rem;
+
+    &:first-child {
+      margin-inline-start: 0;
+    }
+
+    &:last-child {
+      margin-inline-end: 0;
+    }
+  }
+
+  .navbar-nav .nav-link {
+    padding-top: 0.715rem;
+    padding-bottom: 0.715rem;
+  }
+
+  .navbar-brand {
+    margin-right: 2rem;
+  }
+}
+
+.bg-light {
+  border: 1px solid rgba($black, 0.1);
+
+  &.fixed-top {
+    border-width: 0 0 1px;
+  }
+
+  &.fixed-bottom {
+    border-width: 1px 0 0;
+  }
+}
+
+@include media-breakpoint-down(lg) {
+  .navbar-expand-lg .navbar-nav > .nav-item {
+    margin-inline: 0;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.btn {
+  text-transform: uppercase;
+  transition: color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out;
+
+  &-sm {
+    font-size: 10px;
+  }
+}
+
+// Original Lux gives outline buttons a 2px border and solid buttons none.
+// Applying the same border to both fixes their height without breaking .border-0.
+.btn:not(.btn-link):not(.border-0) {
+  border-width: 2px;
+}
+
+.btn-primary {
+  --bs-btn-hover-bg: #{$gray-800};
+  --bs-btn-hover-border-color: #{$gray-800};
+  --bs-btn-active-bg: #{$gray-600};
+  --bs-btn-active-border-color: #{$gray-600};
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #{$gray-900};
+  --bs-btn-border-color: #{$gray-900};
+  --bs-btn-hover-color: #{$white};
+  --bs-btn-hover-bg: #{$black};
+  --bs-btn-hover-border-color: #{$black};
+  --bs-btn-active-color: #{$white};
+  --bs-btn-active-bg: #{$gray-800};
+  --bs-btn-active-border-color: #{$gray-800};
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: #{$gray-700};
+  --bs-btn-border-color: #{$gray-500};
+  --bs-btn-hover-color: #{$gray-900};
+  --bs-btn-hover-bg: #{$gray-200};
+  --bs-btn-hover-border-color: #{$gray-400};
+  --bs-btn-active-color: #{$gray-900};
+  --bs-btn-active-bg: #{$gray-300};
+  --bs-btn-active-border-color: #{$gray-400};
+}
+
+[class*="btn-outline-"] {
+  border-width: 2px;
+  font-weight: 500;
+  transition: color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out,
+    filter 0.15s ease-in-out;
+}
+
+.btn-check:checked + [class*="btn-outline-"],
+[class*="btn-outline-"]:not(:disabled):not(.disabled):active,
+[class*="btn-outline-"]:not(:disabled):not(.disabled).active,
+.show > [class*="btn-outline-"].dropdown-toggle {
+  filter: brightness(0.94);
+}
+
+// Keep a clear keyboard focus indicator while avoiding the old double halo.
+.btn:focus-visible {
+  outline: 2px solid rgba($info, 0.7);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.dropdown-menu {
+  font-size: $font-size-sm;
+  text-transform: none;
+}
+
+.table {
+  --bs-table-border-color: var(--bs-border-color);
+
+  > :not(caption) > * > * {
+    padding: $table-cell-padding-y $table-cell-padding-x;
+  }
+
+  &.table-sm > :not(caption) > * > * {
+    padding: $table-cell-padding-y-sm $table-cell-padding-x-sm;
+  }
+
+  > :not(caption) > * > th {
+    font-size: $font-size-base;
+    text-transform: none;
+  }
+}
+
+.table-primary,
+.table-secondary,
+.table-success,
+.table-warning,
+.table-danger,
+.table-info,
+.table-light {
+  --bs-table-color: var(--bs-body-color);
+}
+
+th {
+  font-size: $font-size-base;
+  text-transform: none;
+}
+
+.form-floating {
+  > label {
+    color: var(--bs-secondary-color) !important;
+
+    // The previous project fix removed Bootstrap's opaque label patch, which
+    // otherwise paints a mismatched rectangle over Lux's filled input.
+    &::after {
+      display: none !important;
+      content: none !important;
+    }
+  }
+
+  > .form-control:focus ~ label,
+  > .form-control:not(:placeholder-shown) ~ label,
+  > .form-control-plaintext ~ label,
+  > .form-select ~ label,
+  > .form-control:-webkit-autofill ~ label {
+    color: var(--bs-secondary-color) !important;
+
+    &::after {
+      display: none !important;
+      content: none !important;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Dark mode: use Bootstrap's color-mode variables and preserve the project look
+// -----------------------------------------------------------------------------
+
+[data-bs-theme="dark"] {
+  --bs-primary-bg-subtle: #{$gray-800};
+  --bs-navbar-padding-y: 0.5rem;
+
+  a:not(.btn):not(.nav-link):not(.dropdown-item) {
+    color: $gray-300;
+
+    &:hover,
+    &:focus {
+      color: $gray-100;
+    }
+  }
+
+  .text-primary {
+    color: $gray-100 !important;
+  }
+
+  .text-secondary {
+    color: $gray-400 !important;
+  }
+
+  .navbar {
+    background-color: $gray-800;
+    border-color: rgba($white, 0.1);
+
+    .navbar-brand,
+    .nav-link {
+      color: $white;
+
+      &:hover,
+      &:focus {
+        color: $gray-200;
+      }
+    }
+
+    .nav-link.active,
+    .show > .nav-link {
+      color: $gray-400;
+    }
+  }
+
+  // A light navbar stays light in dark pages, so retain dark text on that surface.
+  .navbar.bg-light {
+    .navbar-brand,
+    .navbar-nav .nav-link,
+    .navbar-text {
+      color: $gray-700;
+    }
+
+    .navbar-brand:hover,
+    .navbar-brand:focus,
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link:focus,
+    .navbar-text a {
+      color: $gray-900;
+    }
+
+    .navbar-nav .nav-link.disabled {
+      color: $gray-500;
+    }
+
+    .navbar-toggler {
+      color: rgba($gray-700, 0.5);
+      border-color: rgba($gray-700, 0.2);
+    }
+  }
+
+  .dropdown-menu {
+    --bs-dropdown-color: var(--bs-body-color);
+    --bs-dropdown-bg: var(--bs-secondary-bg);
+    --bs-dropdown-border-color: var(--bs-border-color);
+    --bs-dropdown-link-color: var(--bs-body-color);
+    --bs-dropdown-link-hover-color: var(--bs-emphasis-color);
+    --bs-dropdown-link-hover-bg: var(--bs-tertiary-bg);
+    --bs-dropdown-link-active-color: #{$white};
+    --bs-dropdown-link-active-bg: #{$black};
+  }
+
+  .btn-primary {
+    --bs-btn-color: #{$white};
+    --bs-btn-bg: #080808;
+    --bs-btn-border-color: #{$gray-600};
+    --bs-btn-hover-color: #{$white};
+    --bs-btn-hover-bg: #{$gray-800};
+    --bs-btn-hover-border-color: #{$gray-600};
+    --bs-btn-active-color: #{$white};
+    --bs-btn-active-bg: #{$gray-600};
+    --bs-btn-active-border-color: #{$gray-500};
+  }
+
+  .btn-secondary {
+    --bs-btn-color: #{$white};
+    --bs-btn-bg: #{$gray-700};
+    --bs-btn-border-color: #{$gray-700};
+    --bs-btn-hover-color: #{$white};
+    --bs-btn-hover-bg: #{$gray-600};
+    --bs-btn-hover-border-color: #{$gray-600};
+    --bs-btn-active-color: #{$white};
+    --bs-btn-active-bg: #{$gray-800};
+    --bs-btn-active-border-color: #{$gray-600};
+  }
+
+  .btn-light {
+    --bs-btn-color: #{$gray-100};
+    --bs-btn-bg: #{$gray-700};
+    --bs-btn-border-color: #{$gray-700};
+    --bs-btn-hover-color: #{$white};
+    --bs-btn-hover-bg: #{$gray-600};
+    --bs-btn-hover-border-color: #{$gray-600};
+    --bs-btn-active-color: #{$white};
+    --bs-btn-active-bg: #{$gray-800};
+    --bs-btn-active-border-color: #{$gray-600};
+  }
+
+  .btn-outline-primary {
+    --bs-btn-color: #{$gray-100};
+    --bs-btn-border-color: #{$gray-500};
+    --bs-btn-hover-color: #{$white};
+    --bs-btn-hover-bg: #{$gray-700};
+    --bs-btn-hover-border-color: #{$gray-600};
+    --bs-btn-active-color: #{$white};
+    --bs-btn-active-bg: #{$gray-800};
+    --bs-btn-active-border-color: #{$gray-500};
+  }
+
+  .btn-outline-secondary {
+    --bs-btn-color: #{$gray-400};
+    --bs-btn-border-color: rgba(255, 255, 255, 0.15);
+    --bs-btn-hover-color: #{$white};
+    --bs-btn-hover-bg: #{$gray-700};
+    --bs-btn-hover-border-color: #{$gray-600};
+    --bs-btn-active-color: #{$white};
+    --bs-btn-active-bg: #{$gray-800};
+    --bs-btn-active-border-color: #{$gray-500};
+  }
+
+  .btn-outline-light {
+    --bs-btn-color: #{$gray-400};
+    --bs-btn-border-color: #{$gray-400};
+    --bs-btn-hover-color: #{$gray-900};
+    --bs-btn-hover-bg: #{$gray-400};
+    --bs-btn-hover-border-color: #{$gray-400};
+  }
+
+  .btn-outline-dark {
+    --bs-btn-color: #{$gray-100};
+    --bs-btn-border-color: #{$gray-500};
+    --bs-btn-hover-color: #{$gray-900};
+    --bs-btn-hover-bg: #{$gray-100};
+    --bs-btn-hover-border-color: #{$gray-100};
+  }
+
+  .btn-warning,
+  .btn-warning:hover,
+  .btn-warning:focus,
+  .btn-warning:active,
+  .btn-warning.active,
+  .btn-check:checked + .btn-warning,
+  .show > .btn-warning.dropdown-toggle {
+    color: $gray-900;
+  }
+
+  [class*="btn-outline-"]:not(.btn-outline-light):not(.btn-outline-dark) {
+    --bs-btn-border-color: rgba(255, 255, 255, 0.25);
+  }
+
+  .form-control,
+  .form-select,
+  .input-group-text {
+    color: var(--bs-body-color);
+    background-color: var(--bs-secondary-bg);
+    border-color: var(--bs-border-color);
+
+    &::placeholder {
+      color: var(--bs-secondary-color);
+    }
+  }
+
+  .form-control:disabled,
+  .form-control[readonly],
+  .form-select:disabled {
+    color: var(--bs-secondary-color);
+    background-color: var(--bs-tertiary-bg);
+  }
+
+  .form-check-input:checked {
+    background-color: $gray-600;
+    border-color: $gray-600;
+  }
+
+  .form-range::-webkit-slider-thumb,
+  .form-range::-moz-range-thumb {
+    background-color: $gray-500;
+  }
+
+  .card,
+  .modal-content,
+  .offcanvas {
+    color: $gray-100;
+    background-color: $gray-800;
+    border-color: var(--bs-border-color);
+  }
+
+  .card-header,
+  .card-footer {
+    background-color: transparent;
+    border-color: var(--bs-border-color);
+  }
+
+  .card .form-control,
+  .card .form-select,
+  .modal-content .form-control,
+  .modal-content .form-select,
+  .offcanvas .form-control,
+  .offcanvas .form-select {
+    color: $gray-100;
+    background-color: $gray-700;
+    border-color: rgba($white, 0.15);
+  }
+
+  .accordion {
+    --bs-accordion-color: var(--bs-body-color);
+    --bs-accordion-bg: #{$gray-800};
+    --bs-accordion-border-color: var(--bs-border-color);
+    --bs-accordion-btn-color: var(--bs-body-color);
+    --bs-accordion-btn-bg: #{$gray-800};
+    --bs-accordion-active-color: #{$gray-100};
+    --bs-accordion-active-bg: #{$gray-700};
+  }
+
+  .table {
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--bs-border-color);
+    --bs-table-striped-color: var(--bs-body-color);
+    --bs-table-hover-color: var(--bs-body-color);
+  }
+
+  .pagination {
+    --bs-pagination-color: var(--bs-body-color);
+    --bs-pagination-bg: var(--bs-secondary-bg);
+    --bs-pagination-border-color: var(--bs-border-color);
+    --bs-pagination-hover-color: var(--bs-emphasis-color);
+    --bs-pagination-hover-bg: var(--bs-tertiary-bg);
+    --bs-pagination-active-color: #{$white};
+    --bs-pagination-active-bg: #{$gray-700};
+    --bs-pagination-active-border-color: #{$gray-600};
+    --bs-pagination-disabled-color: var(--bs-secondary-color);
+    --bs-pagination-disabled-bg: var(--bs-secondary-bg);
+  }
+
+  .list-group {
+    --bs-list-group-color: var(--bs-body-color);
+    --bs-list-group-bg: #{$gray-800};
+    --bs-list-group-border-color: var(--bs-border-color);
+    --bs-list-group-active-color: #{$white};
+    --bs-list-group-active-bg: #{$gray-700};
+    --bs-list-group-active-border-color: #{$gray-600};
+  }
+
+  .progress {
+    --bs-progress-bg: #{$gray-800};
+    --bs-progress-bar-bg: #{$gray-500};
+  }
+
+  .breadcrumb {
+    --bs-breadcrumb-divider-color: #{$gray-500};
+    --bs-breadcrumb-item-active-color: #{$gray-100};
+  }
+
+  .spinner-border,
+  .spinner-grow {
+    color: $info;
+  }
+
+  .shadow-sm {
+    box-shadow: 0 0.125rem 0.25rem rgba($black, 0.2) !important;
+  }
+
+  .shadow {
+    box-shadow: 0 0.5rem 1rem rgba($black, 0.25) !important;
+  }
+
+  .shadow-lg {
+    box-shadow: 0 1rem 3rem rgba($black, 0.3) !important;
+  }
+}

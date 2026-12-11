@@ -1,0 +1,776 @@
+// Elegast: Lux-inspired Bootstrap 5 theme.
+// Bootstrap core is imported unchanged; theme tokens and component corrections live here.
+// Build with the adjacent build.bat (Bootstrap is pinned to 5.3.9).
+
+// Preserve the original Lux typeface. The system stack below remains the offline fallback.
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;500;600;700&display=swap");
+
+@import "bootstrap/scss/functions";
+
+// Lux palette: restrained neutrals and the original status hues.
+$white: #fff;
+$gray-100: #f8f9fa;
+$gray-200: #f7f7f9;
+$gray-300: #eceeef;
+$gray-400: #ced4da;
+$gray-500: #adb5bd;
+$gray-600: #919aa1;
+$gray-700: #55595c;
+$gray-800: #343a40;
+$gray-900: #1a1a1a;
+$black: #000;
+
+$blue: #007bff;
+$indigo: #6610f2;
+$purple: #6f42c1;
+$pink: #e83e8c;
+$red: #d9534f;
+$orange: #fd7e14;
+$yellow: #f0ad4e;
+$green: #4bbf73;
+$teal: #20c997;
+$cyan: #1f9bcf;
+
+// Keep Lux's black primary and status colors. Secondary is a readable text color;
+// the secondary button is styled separately to retain Lux's pale button surface.
+$primary: $black;
+$secondary: #6c757d;
+$success: $green;
+$info: $cyan;
+$warning: $yellow;
+$danger: $red;
+$light: $gray-100;
+$dark: $gray-800;
+
+// Bootstrap uses this threshold to choose foreground colors for generated variants.
+$min-contrast-ratio: 4.5;
+$color-contrast-dark: $gray-900;
+$color-contrast-light: $white;
+
+$enable-dark-mode: true;
+$enable-rounded: false;
+
+$body-bg: $white;
+$body-color: $gray-700;
+$font-family-sans-serif: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+$font-size-base: .9375rem;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$headings-font-weight: 500;
+$headings-color: inherit;
+$h1-font-size: 2rem;
+$h2-font-size: 1.75rem;
+$h3-font-size: 1.5rem;
+$h4-font-size: 1.25rem;
+$h5-font-size: 1rem;
+$h6-font-size: .875rem;
+
+// Keep the familiar compact Lux controls while giving solid and outline buttons
+// identical border geometry and keeping Bootstrap's normal control states intact.
+$input-btn-border-width: 1px;
+$input-btn-padding-y: .5625rem;
+$input-btn-padding-x: 1.125rem;
+$input-btn-padding-y-sm: .375rem;
+$input-btn-padding-x-sm: .75rem;
+$input-btn-padding-y-lg: 1.25rem;
+$input-btn-padding-x-lg: 1.5rem;
+$btn-font-weight: 500;
+$btn-line-height: 1.5;
+$input-line-height: 1.5;
+$input-bg: $gray-200;
+$input-disabled-bg: $gray-300;
+$input-placeholder-color: #626a70;
+$input-border-color: #888;
+$input-focus-border-color: $gray-700;
+$form-select-disabled-color: $gray-600;
+$form-select-disabled-bg: $input-disabled-bg;
+
+$table-border-color: $gray-300;
+$navbar-padding-y: .5rem;
+$navbar-light-color: rgba($gray-900, .75);
+$navbar-light-hover-color: $gray-900;
+$navbar-light-active-color: $gray-900;
+$pagination-border-color: transparent;
+$pagination-hover-border-color: $pagination-border-color;
+$pagination-disabled-border-color: $pagination-border-color;
+$popover-header-bg: transparent;
+$toast-header-background-color: transparent;
+
+@mixin elegast-navbar-ink($ink) {
+  $icon-rgb: to-rgb($ink);
+
+  --bs-navbar-color: #{rgba($ink, .75)};
+  --bs-navbar-hover-color: #{$ink};
+  --bs-navbar-disabled-color: #{rgba($ink, .4)};
+  --bs-navbar-active-color: #{$ink};
+  --bs-navbar-brand-color: #{$ink};
+  --bs-navbar-brand-hover-color: #{$ink};
+  --bs-navbar-toggler-border-color: #{rgba($ink, .25)};
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28#{$icon-rgb}, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+// Compile the full Bootstrap component and utility set from the pinned package.
+@import "bootstrap/scss/bootstrap";
+
+// Light theme semantic tokens. Bootstrap's color-mode attribute can be placed on
+// <html> or on a component, including a dropdown, navbar, or modal.
+:root,
+[data-bs-theme="light"] {
+  color-scheme: light;
+
+  --elegast-primary-contrast: #{$white};
+  --elegast-primary-contrast-rgb: 255, 255, 255;
+  --elegast-input-bg: #{$gray-200};
+  --elegast-navbar-color: rgba(26, 26, 26, .75);
+  --elegast-navbar-hover-color: #{$gray-900};
+  --elegast-navbar-disabled-color: rgba(26, 26, 26, .35);
+  --elegast-navbar-active-color: #{$gray-900};
+  --elegast-navbar-brand-color: #{$gray-900};
+  --elegast-navbar-brand-hover-color: #000;
+  --elegast-navbar-toggler-border-color: rgba(26, 26, 26, .2);
+  --elegast-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2826, 26, 26, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  --elegast-primary-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  --elegast-primary-button-color: #{$white};
+  --elegast-primary-button-bg: #{$black};
+  --elegast-primary-button-border: #{$black};
+  --elegast-primary-button-hover-color: #{$white};
+  --elegast-primary-button-hover-bg: #{$gray-800};
+  --elegast-primary-button-hover-border: #{$gray-800};
+  --elegast-primary-button-active-color: #{$white};
+  --elegast-primary-button-active-bg: #{$gray-700};
+  --elegast-primary-button-active-border: #{$gray-700};
+  --elegast-primary-button-disabled-color: #{$gray-700};
+  --elegast-primary-button-disabled-bg: #{$gray-300};
+  --elegast-primary-button-disabled-border: #{$gray-300};
+  --elegast-primary-button-focus-rgb: 0, 0, 0;
+  --elegast-secondary-button-color: #{$gray-900};
+  --elegast-secondary-button-bg: #{$white};
+  --elegast-secondary-button-border: #888;
+  --elegast-secondary-button-hover-color: #{$gray-900};
+  --elegast-secondary-button-hover-bg: #{$gray-200};
+  --elegast-secondary-button-hover-border: #888;
+  --elegast-secondary-button-active-color: #{$gray-900};
+  --elegast-secondary-button-active-bg: #{$gray-300};
+  --elegast-secondary-button-active-border: #888;
+  --elegast-secondary-button-disabled-color: #{$gray-700};
+  --elegast-secondary-button-disabled-bg: #{$gray-100};
+  --elegast-secondary-button-disabled-border: #{$gray-400};
+  --elegast-outline-primary-color: #{$gray-900};
+  --elegast-outline-primary-border: #{$gray-900};
+  --elegast-outline-primary-hover-color: #{$white};
+  --elegast-outline-primary-hover-bg: #{$gray-900};
+  --elegast-outline-primary-hover-border: #{$gray-900};
+  --elegast-outline-primary-active-color: #{$white};
+  --elegast-outline-primary-active-bg: #{$gray-800};
+  --elegast-outline-primary-active-border: #{$gray-800};
+  --elegast-outline-primary-focus-rgb: 0, 0, 0;
+  --elegast-outline-secondary-color: #{$gray-700};
+  --elegast-outline-secondary-border: #888;
+  --elegast-outline-secondary-hover-color: #{$gray-900};
+  --elegast-outline-secondary-hover-bg: #{$gray-200};
+  --elegast-outline-secondary-hover-border: #888;
+  --elegast-outline-secondary-active-color: #{$gray-900};
+  --elegast-outline-secondary-active-bg: #{$gray-300};
+  --elegast-outline-secondary-active-border: #888;
+  --elegast-table-primary-color: #{$gray-900};
+  --elegast-table-primary-bg: #ccc;
+  --elegast-table-primary-border: #aaa;
+  --elegast-table-primary-striped-bg: #c3c3c3;
+  --elegast-table-primary-active-bg: #bbb;
+  --elegast-table-primary-hover-bg: #b8b8b8;
+  --elegast-form-check-bg: #{$gray-200};
+  --elegast-form-check-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+  --elegast-form-radio-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23fff'/%3e%3c/svg%3e");
+  --elegast-form-indeterminate-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/%3e%3c/svg%3e");
+  --elegast-form-switch-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%28255, 255, 255, 0.9%29'/%3e%3c/svg%3e");
+  --elegast-control-focus-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .25);
+  --elegast-range-focus-shadow: 0 0 0 1px var(--bs-body-bg), 0 0 0 .25rem rgba(var(--bs-primary-rgb), .25);
+  --elegast-success-text: #2f7048;
+  --elegast-success-text-rgb: 47, 112, 72;
+  --elegast-info-text: #176b8a;
+  --elegast-info-text-rgb: 23, 107, 138;
+  --elegast-warning-text: #7a5000;
+  --elegast-warning-text-rgb: 122, 80, 0;
+  --elegast-danger-text: #b02a37;
+  --elegast-danger-text-rgb: 176, 42, 55;
+
+  --bs-body-bg: #{$white};
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color: #{$gray-700};
+  --bs-body-color-rgb: 85, 89, 92;
+  --bs-emphasis-color: #{$gray-900};
+  --bs-emphasis-color-rgb: 26, 26, 26;
+  --bs-secondary-color: #626a70;
+  --bs-secondary-color-rgb: 98, 106, 112;
+  --bs-tertiary-color: #6c757d;
+  --bs-tertiary-color-rgb: 108, 117, 125;
+  --bs-secondary-bg: #{$gray-200};
+  --bs-secondary-bg-rgb: 247, 247, 249;
+  --bs-tertiary-bg: #{$gray-100};
+  --bs-tertiary-bg-rgb: 248, 249, 250;
+  --bs-border-color: #{$gray-400};
+  --bs-border-color-translucent: rgba(26, 26, 26, .2);
+  --bs-primary-text-emphasis: #{$gray-900};
+  --bs-primary-bg-subtle: #f2f2f2;
+  --bs-primary-border-subtle: #{$gray-500};
+  --bs-link-color: #{$gray-800};
+  --bs-link-color-rgb: 52, 58, 64;
+  --bs-link-hover-color: #{$gray-900};
+  --bs-link-hover-color-rgb: 26, 26, 26;
+}
+
+// Dark mode is a coordinated neutral palette. The primary token becomes a light
+// neutral so text, backgrounds, borders, links, and active states remain visible.
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+
+  --elegast-primary-contrast: #{$gray-900};
+  --elegast-primary-contrast-rgb: 26, 26, 26;
+  --elegast-input-bg: #{$gray-800};
+  --elegast-navbar-color: rgba(233, 236, 239, .8);
+  --elegast-navbar-hover-color: #{$white};
+  --elegast-navbar-disabled-color: rgba(233, 236, 239, .45);
+  --elegast-navbar-active-color: #{$white};
+  --elegast-navbar-brand-color: #{$white};
+  --elegast-navbar-brand-hover-color: #{$white};
+  --elegast-navbar-toggler-border-color: rgba(255, 255, 255, .25);
+  --elegast-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28233, 236, 239, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  --elegast-primary-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2826, 26, 26, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  --elegast-primary-button-color: #{$gray-900};
+  --elegast-primary-button-bg: #{$gray-500};
+  --elegast-primary-button-border: #{$gray-500};
+  --elegast-primary-button-hover-color: #{$gray-900};
+  --elegast-primary-button-hover-bg: #{$gray-400};
+  --elegast-primary-button-hover-border: #{$gray-400};
+  --elegast-primary-button-active-color: #{$gray-900};
+  --elegast-primary-button-active-bg: #{$gray-600};
+  --elegast-primary-button-active-border: #{$gray-600};
+  --elegast-primary-button-disabled-color: #{$gray-700};
+  --elegast-primary-button-disabled-bg: #{$gray-600};
+  --elegast-primary-button-disabled-border: #{$gray-600};
+  --elegast-primary-button-focus-rgb: 173, 181, 189;
+  --elegast-secondary-button-color: #{$gray-100};
+  --elegast-secondary-button-bg: #{$gray-800};
+  --elegast-secondary-button-border: #{$gray-600};
+  --elegast-secondary-button-hover-color: #{$white};
+  --elegast-secondary-button-hover-bg: #495057;
+  --elegast-secondary-button-hover-border: #{$gray-500};
+  --elegast-secondary-button-active-color: #{$white};
+  --elegast-secondary-button-active-bg: #{$gray-600};
+  --elegast-secondary-button-active-border: #{$gray-500};
+  --elegast-secondary-button-disabled-color: #{$gray-500};
+  --elegast-secondary-button-disabled-bg: #{$gray-800};
+  --elegast-secondary-button-disabled-border: #{$gray-700};
+  --elegast-outline-primary-color: #{$gray-500};
+  --elegast-outline-primary-border: #{$gray-500};
+  --elegast-outline-primary-hover-color: #{$gray-900};
+  --elegast-outline-primary-hover-bg: #{$gray-500};
+  --elegast-outline-primary-hover-border: #{$gray-500};
+  --elegast-outline-primary-active-color: #{$gray-900};
+  --elegast-outline-primary-active-bg: #{$gray-400};
+  --elegast-outline-primary-active-border: #{$gray-400};
+  --elegast-outline-primary-focus-rgb: 173, 181, 189;
+  --elegast-outline-secondary-color: #{$gray-400};
+  --elegast-outline-secondary-border: #{$gray-600};
+  --elegast-outline-secondary-hover-color: #{$gray-900};
+  --elegast-outline-secondary-hover-bg: #{$gray-400};
+  --elegast-outline-secondary-hover-border: #{$gray-400};
+  --elegast-outline-secondary-active-color: #{$gray-900};
+  --elegast-outline-secondary-active-bg: #{$gray-500};
+  --elegast-outline-secondary-active-border: #{$gray-500};
+  --elegast-table-primary-color: #{$gray-100};
+  --elegast-table-primary-bg: #{$gray-800};
+  --elegast-table-primary-border: #{$gray-600};
+  --elegast-table-primary-striped-bg: #3d4349;
+  --elegast-table-primary-active-bg: #{$gray-600};
+  --elegast-table-primary-hover-bg: #495057;
+  --elegast-form-check-bg: #272a2d;
+  --elegast-form-check-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%231a1a1a' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+  --elegast-form-radio-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%231a1a1a'/%3e%3c/svg%3e");
+  --elegast-form-indeterminate-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%231a1a1a' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/%3e%3c/svg%3e");
+  --elegast-form-switch-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%2826, 26, 26, 0.9%29'/%3e%3c/svg%3e");
+  --elegast-control-focus-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .4);
+  --elegast-range-focus-shadow: 0 0 0 1px var(--bs-body-bg), 0 0 0 .25rem rgba(var(--bs-primary-rgb), .4);
+
+  --bs-body-bg: #{$gray-900};
+  --bs-body-bg-rgb: 26, 26, 26;
+  --bs-body-color: #e9ecef;
+  --bs-body-color-rgb: 233, 236, 239;
+  --bs-emphasis-color: #{$white};
+  --bs-emphasis-color-rgb: 255, 255, 255;
+  --bs-secondary-color: #{$gray-400};
+  --bs-secondary-color-rgb: 206, 212, 218;
+  --bs-tertiary-color: #{$gray-500};
+  --bs-tertiary-color-rgb: 173, 181, 189;
+  --bs-secondary-bg: #272a2d;
+  --bs-secondary-bg-rgb: 39, 42, 45;
+  --bs-tertiary-bg: #{$gray-800};
+  --bs-tertiary-bg-rgb: 52, 58, 64;
+  --bs-border-color: #{$gray-600};
+  --bs-border-color-translucent: rgba(255, 255, 255, .28);
+  --bs-primary: #{$gray-500};
+  --bs-primary-rgb: 173, 181, 189;
+  --bs-primary-text-emphasis: #{$gray-100};
+  --bs-primary-bg-subtle: #{$gray-800};
+  --bs-primary-border-subtle: #{$gray-600};
+  --elegast-success-text: #8fd4a8;
+  --elegast-success-text-rgb: 143, 212, 168;
+  --elegast-info-text: #8ad6ed;
+  --elegast-info-text-rgb: 138, 214, 237;
+  --elegast-warning-text: #f4c875;
+  --elegast-warning-text-rgb: 244, 200, 117;
+  --elegast-danger-text: #f0a09d;
+  --elegast-danger-text-rgb: 240, 160, 157;
+  --bs-link-color: #{$gray-500};
+  --bs-link-color-rgb: 173, 181, 189;
+  --bs-link-hover-color: #{$gray-100};
+  --bs-link-hover-color-rgb: 248, 249, 250;
+  --bs-focus-ring-color: rgba(248, 249, 250, .4);
+  --bs-form-valid-color: #8fd4a8;
+  --bs-form-valid-border-color: #8fd4a8;
+  --bs-form-invalid-color: #f0a09d;
+  --bs-form-invalid-border-color: #f0a09d;
+}
+
+// CSS variables alone do not reset an inherited color on nested color-mode
+// containers. Reapply the scoped body color so plain text inside a local mode fits.
+[data-bs-theme="light"],
+[data-bs-theme="dark"] {
+  color: var(--bs-body-color);
+}
+
+// Lux typography without the old excessive letter spacing on paragraphs and tables.
+body {
+  letter-spacing: normal;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+a {
+  text-underline-offset: .15em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.navbar {
+  font-size: $font-size-sm;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.navbar-nav .nav-link {
+  padding-top: .715rem;
+  padding-bottom: .715rem;
+}
+
+.navbar-brand {
+  margin-right: 1.25rem;
+}
+
+.navbar:not(.navbar-light):not(.navbar-dark):not([data-bs-theme]):not([class*="bg-"]),
+.navbar.bg-body:not([data-bs-theme]),
+.navbar.bg-body-tertiary:not([data-bs-theme]) {
+  --bs-navbar-color: var(--elegast-navbar-color);
+  --bs-navbar-hover-color: var(--elegast-navbar-hover-color);
+  --bs-navbar-disabled-color: var(--elegast-navbar-disabled-color);
+  --bs-navbar-active-color: var(--elegast-navbar-active-color);
+  --bs-navbar-brand-color: var(--elegast-navbar-brand-color);
+  --bs-navbar-brand-hover-color: var(--elegast-navbar-brand-hover-color);
+  --bs-navbar-toggler-border-color: var(--elegast-navbar-toggler-border-color);
+  --bs-navbar-toggler-icon-bg: var(--elegast-navbar-toggler-icon-bg);
+}
+
+.navbar-light:not([data-bs-theme]) {
+  @include elegast-navbar-ink($gray-900);
+}
+
+.navbar-dark:not([data-bs-theme]) {
+  @include elegast-navbar-ink($white);
+}
+
+.navbar.bg-white:not([data-bs-theme]) {
+  @include elegast-navbar-ink($gray-900);
+}
+
+.navbar.bg-primary:not([data-bs-theme]) {
+  --bs-navbar-color: rgba(var(--elegast-primary-contrast-rgb), .75);
+  --bs-navbar-hover-color: var(--elegast-primary-contrast);
+  --bs-navbar-disabled-color: rgba(var(--elegast-primary-contrast-rgb), .4);
+  --bs-navbar-active-color: var(--elegast-primary-contrast);
+  --bs-navbar-brand-color: var(--elegast-primary-contrast);
+  --bs-navbar-brand-hover-color: var(--elegast-primary-contrast);
+  --bs-navbar-toggler-icon-bg: var(--elegast-primary-navbar-toggler-icon-bg);
+}
+
+@each $name, $value in $theme-colors {
+  @if $name != "primary" {
+    .navbar.bg-#{$name}:not([data-bs-theme]) {
+      @include elegast-navbar-ink(color-contrast($value));
+    }
+  }
+}
+
+// These utility classes create literal light surfaces, so give their inherited
+// text a matching foreground in either page mode.
+.bg-light,
+.bg-white {
+  color: #{$gray-900};
+}
+
+// Shared CSS-variable button API means :hover, :active, :disabled, .btn-check,
+// and button groups continue to use Bootstrap's native state machinery.
+.btn {
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  --bs-btn-border-width: 1px;
+}
+
+.btn-sm {
+  font-size: .75rem;
+}
+
+.btn-primary {
+  --bs-btn-color: var(--elegast-primary-button-color);
+  --bs-btn-bg: var(--elegast-primary-button-bg);
+  --bs-btn-border-color: var(--elegast-primary-button-border);
+  --bs-btn-hover-color: var(--elegast-primary-button-hover-color);
+  --bs-btn-hover-bg: var(--elegast-primary-button-hover-bg);
+  --bs-btn-hover-border-color: var(--elegast-primary-button-hover-border);
+  --bs-btn-active-color: var(--elegast-primary-button-active-color);
+  --bs-btn-active-bg: var(--elegast-primary-button-active-bg);
+  --bs-btn-active-border-color: var(--elegast-primary-button-active-border);
+  --bs-btn-disabled-color: var(--elegast-primary-button-disabled-color);
+  --bs-btn-disabled-bg: var(--elegast-primary-button-disabled-bg);
+  --bs-btn-disabled-border-color: var(--elegast-primary-button-disabled-border);
+  --bs-btn-focus-shadow-rgb: var(--elegast-primary-button-focus-rgb);
+}
+
+.btn-secondary {
+  --bs-btn-color: var(--elegast-secondary-button-color);
+  --bs-btn-bg: var(--elegast-secondary-button-bg);
+  --bs-btn-border-color: var(--elegast-secondary-button-border);
+  --bs-btn-hover-color: var(--elegast-secondary-button-hover-color);
+  --bs-btn-hover-bg: var(--elegast-secondary-button-hover-bg);
+  --bs-btn-hover-border-color: var(--elegast-secondary-button-hover-border);
+  --bs-btn-active-color: var(--elegast-secondary-button-active-color);
+  --bs-btn-active-bg: var(--elegast-secondary-button-active-bg);
+  --bs-btn-active-border-color: var(--elegast-secondary-button-active-border);
+  --bs-btn-disabled-color: var(--elegast-secondary-button-disabled-color);
+  --bs-btn-disabled-bg: var(--elegast-secondary-button-disabled-bg);
+  --bs-btn-disabled-border-color: var(--elegast-secondary-button-disabled-border);
+}
+
+.btn-light {
+  --bs-btn-hover-bg: #{$gray-300};
+  --bs-btn-hover-border-color: #{$gray-400};
+  --bs-btn-active-bg: #{$gray-400};
+  --bs-btn-active-border-color: #{$gray-500};
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--elegast-outline-primary-color);
+  --bs-btn-border-color: var(--elegast-outline-primary-border);
+  --bs-btn-hover-color: var(--elegast-outline-primary-hover-color);
+  --bs-btn-hover-bg: var(--elegast-outline-primary-hover-bg);
+  --bs-btn-hover-border-color: var(--elegast-outline-primary-hover-border);
+  --bs-btn-active-color: var(--elegast-outline-primary-active-color);
+  --bs-btn-active-bg: var(--elegast-outline-primary-active-bg);
+  --bs-btn-active-border-color: var(--elegast-outline-primary-active-border);
+  --bs-btn-focus-shadow-rgb: var(--elegast-outline-primary-focus-rgb);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--elegast-outline-secondary-color);
+  --bs-btn-border-color: var(--elegast-outline-secondary-border);
+  --bs-btn-hover-color: var(--elegast-outline-secondary-hover-color);
+  --bs-btn-hover-bg: var(--elegast-outline-secondary-hover-bg);
+  --bs-btn-hover-border-color: var(--elegast-outline-secondary-hover-border);
+  --bs-btn-active-color: var(--elegast-outline-secondary-active-color);
+  --bs-btn-active-bg: var(--elegast-outline-secondary-active-bg);
+  --bs-btn-active-border-color: var(--elegast-outline-secondary-active-border);
+}
+
+@each $status in success, info, warning, danger {
+  .text-#{$status} {
+    color: rgba(var(--elegast-#{$status}-text-rgb), var(--bs-text-opacity, 1)) !important;
+  }
+
+  .link-#{$status},
+  .link-#{$status}:hover,
+  .link-#{$status}:focus {
+    color: rgba(var(--elegast-#{$status}-text-rgb), var(--bs-link-opacity, 1)) !important;
+    text-decoration-color: rgba(var(--elegast-#{$status}-text-rgb), var(--bs-link-underline-opacity, 1)) !important;
+  }
+
+  .btn-outline-#{$status} {
+    --bs-btn-color: var(--elegast-#{$status}-text);
+    --bs-btn-border-color: var(--elegast-#{$status}-text);
+    --bs-btn-hover-color: var(--elegast-primary-contrast);
+    --bs-btn-hover-bg: var(--elegast-#{$status}-text);
+    --bs-btn-hover-border-color: var(--elegast-#{$status}-text);
+    --bs-btn-active-color: var(--elegast-primary-contrast);
+    --bs-btn-active-bg: var(--elegast-#{$status}-text);
+    --bs-btn-active-border-color: var(--elegast-#{$status}-text);
+    --bs-btn-disabled-color: var(--elegast-#{$status}-text);
+    --bs-btn-disabled-border-color: var(--elegast-#{$status}-text);
+  }
+}
+
+.text-secondary,
+.text-muted {
+  color: rgba(var(--bs-secondary-color-rgb), var(--bs-text-opacity, 1)) !important;
+}
+
+.link-secondary,
+.link-secondary:hover,
+.link-secondary:focus {
+  color: rgba(var(--bs-secondary-color-rgb), var(--bs-link-opacity, 1)) !important;
+  text-decoration-color: rgba(var(--bs-secondary-color-rgb), var(--bs-link-underline-opacity, 1)) !important;
+}
+
+.link-primary:hover,
+.link-primary:focus {
+  color: rgba(var(--bs-primary-rgb), var(--bs-link-opacity, 1)) !important;
+  text-decoration-color: rgba(var(--bs-primary-rgb), var(--bs-link-underline-opacity, 1)) !important;
+}
+
+@each $name, $value in $theme-colors {
+  .badge.bg-#{$name} {
+    color: color-contrast($value) !important;
+  }
+
+  .progress-bar.bg-#{$name} {
+    color: color-contrast($value) !important;
+  }
+}
+
+.text-bg-primary,
+.badge.bg-primary,
+.progress-bar.bg-primary {
+  color: var(--elegast-primary-contrast) !important;
+}
+
+.form-control,
+.form-select {
+  color: var(--bs-body-color);
+  background-color: var(--elegast-input-bg);
+  border-color: #888;
+}
+
+.form-control::placeholder,
+.form-control-plaintext::placeholder {
+  color: var(--bs-secondary-color);
+  opacity: 1;
+}
+
+.form-floating > label {
+  color: var(--bs-secondary-color);
+}
+
+// Match the floating-label patch to the control surface. Bootstrap keeps the
+// text gap but no longer paints a mismatched strip across controls in cards/modals.
+.form-floating > label::after {
+  background-color: var(--elegast-input-bg);
+}
+
+.form-control:disabled,
+.form-control[readonly],
+.form-select:disabled {
+  color: var(--bs-tertiary-color);
+  background-color: var(--bs-secondary-bg);
+}
+
+.input-group-text {
+  color: var(--bs-secondary-color);
+  background-color: var(--bs-tertiary-bg);
+  border-color: #888;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--bs-primary);
+  box-shadow: var(--elegast-control-focus-shadow);
+}
+
+.form-check-input {
+  --bs-form-check-bg: var(--elegast-form-check-bg);
+}
+
+.form-check-input:checked,
+.form-check-input[type="checkbox"]:indeterminate {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+.form-check-input:checked[type="checkbox"] {
+  --bs-form-check-bg-image: var(--elegast-form-check-icon);
+}
+
+.form-check-input:checked[type="radio"] {
+  --bs-form-check-bg-image: var(--elegast-form-radio-icon);
+}
+
+.form-check-input[type="checkbox"]:indeterminate {
+  --bs-form-check-bg-image: var(--elegast-form-indeterminate-icon);
+}
+
+.form-switch .form-check-input:checked {
+  --bs-form-switch-bg: var(--elegast-form-switch-icon);
+}
+
+.form-range::-webkit-slider-thumb {
+  background-color: var(--bs-primary);
+}
+
+.form-range::-moz-range-thumb {
+  background-color: var(--bs-primary);
+}
+
+.form-range:focus::-webkit-slider-thumb {
+  box-shadow: var(--elegast-range-focus-shadow);
+}
+
+.form-range:focus::-moz-range-thumb {
+  box-shadow: var(--elegast-range-focus-shadow);
+}
+
+.card {
+  --bs-card-bg: var(--bs-body-bg);
+  --bs-card-border-color: var(--bs-border-color);
+  --bs-card-cap-bg: var(--bs-secondary-bg);
+}
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--bs-body-bg);
+  --bs-dropdown-color: var(--bs-body-color);
+  --bs-dropdown-border-color: var(--bs-border-color);
+  --bs-dropdown-link-color: var(--bs-body-color);
+  --bs-dropdown-link-hover-color: var(--bs-emphasis-color);
+  --bs-dropdown-link-hover-bg: var(--bs-tertiary-bg);
+  --bs-dropdown-link-active-bg: var(--bs-primary);
+  --bs-dropdown-link-active-color: var(--elegast-primary-contrast);
+}
+
+.accordion {
+  --bs-accordion-color: var(--bs-body-color);
+  --bs-accordion-bg: var(--bs-body-bg);
+  --bs-accordion-border-color: var(--bs-border-color);
+  --bs-accordion-active-color: var(--bs-body-color);
+  --bs-accordion-active-bg: var(--bs-secondary-bg);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .25);
+}
+
+.list-group {
+  --bs-list-group-color: var(--bs-body-color);
+  --bs-list-group-bg: var(--bs-body-bg);
+  --bs-list-group-border-color: var(--bs-border-color);
+  --bs-list-group-active-color: var(--elegast-primary-contrast);
+  --bs-list-group-active-bg: var(--bs-primary);
+  --bs-list-group-active-border-color: var(--bs-primary);
+}
+
+.nav-pills {
+  --bs-nav-pills-link-active-color: var(--elegast-primary-contrast);
+  --bs-nav-pills-link-active-bg: var(--bs-primary);
+}
+
+.progress {
+  --bs-progress-bg: var(--bs-tertiary-bg);
+}
+
+.table-primary {
+  --bs-table-color: var(--elegast-table-primary-color);
+  --bs-table-bg: var(--elegast-table-primary-bg);
+  --bs-table-border-color: var(--elegast-table-primary-border);
+  --bs-table-striped-bg: var(--elegast-table-primary-striped-bg);
+  --bs-table-striped-color: var(--elegast-table-primary-color);
+  --bs-table-active-bg: var(--elegast-table-primary-active-bg);
+  --bs-table-active-color: var(--elegast-table-primary-color);
+  --bs-table-hover-bg: var(--elegast-table-primary-hover-bg);
+  --bs-table-hover-color: var(--elegast-table-primary-color);
+}
+
+.pagination {
+  --bs-pagination-active-color: var(--elegast-primary-contrast);
+  --bs-pagination-active-bg: var(--bs-primary);
+  --bs-pagination-active-border-color: var(--bs-primary);
+}
+
+.progress-bar {
+  background-color: var(--bs-primary);
+  color: var(--elegast-primary-contrast);
+}
+
+.modal-content,
+.offcanvas,
+.toast,
+.popover {
+  color: var(--bs-body-color);
+  background-color: var(--bs-secondary-bg);
+  border-color: var(--bs-border-color);
+}
+
+.modal-content {
+  --bs-modal-bg: var(--bs-secondary-bg);
+  --bs-modal-color: var(--bs-body-color);
+  --bs-modal-border-color: var(--bs-border-color);
+}
+
+.offcanvas {
+  --bs-offcanvas-bg: var(--bs-secondary-bg);
+  --bs-offcanvas-color: var(--bs-body-color);
+  --bs-offcanvas-border-color: var(--bs-border-color);
+}
+
+.toast {
+  --bs-toast-bg: var(--bs-secondary-bg);
+  --bs-toast-color: var(--bs-body-color);
+  --bs-toast-border-color: var(--bs-border-color);
+  --bs-toast-header-bg: var(--bs-tertiary-bg);
+}
+
+.popover {
+  --bs-popover-bg: var(--bs-secondary-bg);
+  --bs-popover-body-color: var(--bs-body-color);
+  --bs-popover-header-bg: var(--bs-tertiary-bg);
+  --bs-popover-header-color: var(--bs-body-color);
+  --bs-popover-border-color: var(--bs-border-color);
+}
+
+.modal-header,
+.modal-footer,
+.toast-header,
+.popover-header {
+  border-color: var(--bs-border-color);
+}
+
+// Keep Lux tables roomy while preserving Bootstrap's standard .table-sm.
+.table > :not(caption) > * > * {
+  padding: .75rem;
+}
+
+.table-sm > :not(caption) > * > * {
+  padding: .25rem;
+}
+

@@ -1,0 +1,86 @@
+// =========================================================================
+// BUTTONS: TOTAL HEIGHT UNIFICATION FIX
+// =========================================================================
+// The "stepping" issue happens because Outline buttons have a 2px border 
+// while Solid buttons (in this config) effectively have 0px. 
+//
+// Этот глобальный override конфликтует со стандартной логикой Bootstrap:
+// ломает .border-0, навязывает рамку там, где ее быть не должно, и вмешивается
+// в кастомные button variants. Оставлен закомментированным как reference.
+//
+// .btn:not(.btn-link):not(.border-0) {
+//     // 1. Force identical 2px borders for ALL variants
+//     border-width: 2px !important;
+//     border-style: solid !important;
+//
+//     // 2. Reset padding to be EXACTLY the same (no more calc offsets)
+//     padding-top: var(--bs-btn-padding-y) !important;
+//     padding-bottom: var(--bs-btn-padding-y) !important;
+// }
+
+// 3. Solid Buttons
+// Прежний override принудительно приравнивал border-color к bg/hover-bg/active-bg
+// для всех solid-кнопок. Это давало лишние рамки и нежелательные hover-border
+// состояния, особенно на карточках товаров.
+//
+// Нам достаточно общей унификации border-width выше; цвета рамок оставляем
+// нативной логике Bootstrap/Bootswatch и дальнейшим точечным fix-слоям.
+
+// 4. Outline Buttons: Keep Lux styling but fix defaults
+[class*="btn-outline-"] {
+    font-weight: 500;
+    // Solid buttons визуально "отзываются" на клик заметнее за счет смены state.
+    // Для outline-кнопок добавляем такой же легкий pressed-feedback без ломания палитры.
+    transition: color .15s ease-in-out,
+                background-color .15s ease-in-out,
+                border-color .15s ease-in-out,
+                box-shadow .15s ease-in-out,
+                filter .15s ease-in-out;
+}
+
+.btn-check:checked + [class*="btn-outline-"],
+[class*="btn-outline-"]:not(:disabled):not(.disabled):active,
+[class*="btn-outline-"]:not(:disabled):not(.disabled).active,
+.show > [class*="btn-outline-"].dropdown-toggle {
+    filter: brightness(.94);
+}
+
+// 5. Individual Outline Polish (Primary/Dark Mode)
+
+// FIX: Removing the hardcoded "dirty" gray halo on focus
+// The original Lux theme (_bootswatch.scss, line 118) forces a specific 
+// gray box-shadow only for the Secondary button. This creates a messy 
+// "double border" effect and breaks visual consistency with other buttons.
+.btn-outline-secondary:focus {
+    box-shadow: none !important;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #212529;
+    --bs-btn-border-color: #212529;
+    --bs-btn-hover-bg: #212529;
+    --bs-btn-hover-border-color: #212529;
+}
+
+[data-bs-theme="dark"] {
+    [class*="btn-outline-"]:not(.btn-outline-light):not(.btn-outline-dark) {
+        --bs-btn-border-color: rgba(255, 255, 255, 0.25);
+
+        &:hover {
+            --bs-btn-border-color: var(--bs-btn-hover-bg);
+            color: #fff;
+        }
+    }
+
+    .btn-outline-primary {
+        --bs-btn-color: #f8f9fa;
+        --bs-btn-border-color: #495057;
+        --bs-btn-hover-bg: #495057;
+        --bs-btn-hover-border-color: #495057;
+    }
+
+    .btn-outline-secondary {
+        --bs-btn-color: #adb5bd;
+        --bs-btn-border-color: rgba(255, 255, 255, 0.15);
+    }
+}
