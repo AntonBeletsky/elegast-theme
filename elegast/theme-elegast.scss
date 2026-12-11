@@ -101,10 +101,10 @@ $pagination-disabled-border-color: $pagination-border-color;
 $popover-header-bg: transparent;
 $toast-header-background-color: transparent;
 
-@mixin elegast-navbar-ink($ink) {
+@mixin elegast-navbar-ink($ink, $opacity: .75) {
   $icon-rgb: to-rgb($ink);
 
-  --bs-navbar-color: #{rgba($ink, .75)};
+  --bs-navbar-color: #{rgba($ink, $opacity)};
   --bs-navbar-hover-color: #{$ink};
   --bs-navbar-disabled-color: #{rgba($ink, .4)};
   --bs-navbar-active-color: #{$ink};
@@ -186,6 +186,7 @@ $toast-header-background-color: transparent;
   --elegast-outline-secondary-active-bg: #{$gray-300};
   --elegast-outline-secondary-active-border: #888;
   --elegast-table-primary-color: #{$gray-900};
+  --elegast-table-primary-color-rgb: 26, 26, 26;
   --elegast-table-primary-bg: #ccc;
   --elegast-table-primary-border: #aaa;
   --elegast-table-primary-striped-bg: #c3c3c3;
@@ -215,8 +216,9 @@ $toast-header-background-color: transparent;
   --bs-emphasis-color-rgb: 26, 26, 26;
   --bs-secondary-color: #626a70;
   --bs-secondary-color-rgb: 98, 106, 112;
-  --bs-tertiary-color: #6c757d;
-  --bs-tertiary-color-rgb: 108, 117, 125;
+  // Keep tertiary copy readable on the theme's pale neutral surfaces.
+  --bs-tertiary-color: #6c727d;
+  --bs-tertiary-color-rgb: 108, 114, 125;
   --bs-secondary-bg: #{$gray-200};
   --bs-secondary-bg-rgb: 247, 247, 249;
   --bs-tertiary-bg: #{$gray-100};
@@ -261,7 +263,7 @@ $toast-header-background-color: transparent;
   --elegast-primary-button-active-color: #{$gray-900};
   --elegast-primary-button-active-bg: #{$gray-600};
   --elegast-primary-button-active-border: #{$gray-600};
-  --elegast-primary-button-disabled-color: #{$gray-700};
+  --elegast-primary-button-disabled-color: #{$gray-900};
   --elegast-primary-button-disabled-bg: #{$gray-600};
   --elegast-primary-button-disabled-border: #{$gray-600};
   --elegast-primary-button-focus-rgb: 173, 181, 189;
@@ -295,10 +297,11 @@ $toast-header-background-color: transparent;
   --elegast-outline-secondary-active-bg: #{$gray-500};
   --elegast-outline-secondary-active-border: #{$gray-500};
   --elegast-table-primary-color: #{$gray-100};
+  --elegast-table-primary-color-rgb: 248, 249, 250;
   --elegast-table-primary-bg: #{$gray-800};
   --elegast-table-primary-border: #{$gray-600};
   --elegast-table-primary-striped-bg: #3d4349;
-  --elegast-table-primary-active-bg: #{$gray-600};
+  --elegast-table-primary-active-bg: #{$gray-700};
   --elegast-table-primary-hover-bg: #495057;
   --elegast-form-check-bg: #272a2d;
   --elegast-form-check-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%231a1a1a' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
@@ -423,12 +426,12 @@ a:hover {
   @include elegast-navbar-ink($white);
 }
 
-.navbar.bg-white:not([data-bs-theme]) {
+.navbar.bg-white {
   @include elegast-navbar-ink($gray-900);
 }
 
-.navbar.bg-primary:not([data-bs-theme]) {
-  --bs-navbar-color: rgba(var(--elegast-primary-contrast-rgb), .75);
+.navbar.bg-primary {
+  --bs-navbar-color: var(--elegast-primary-contrast);
   --bs-navbar-hover-color: var(--elegast-primary-contrast);
   --bs-navbar-disabled-color: rgba(var(--elegast-primary-contrast-rgb), .4);
   --bs-navbar-active-color: var(--elegast-primary-contrast);
@@ -439,8 +442,9 @@ a:hover {
 
 @each $name, $value in $theme-colors {
   @if $name != "primary" {
-    .navbar.bg-#{$name}:not([data-bs-theme]) {
-      @include elegast-navbar-ink(color-contrast($value));
+    .navbar.bg-#{$name} {
+      // Colored surfaces need opaque base links to retain the selected ink contrast.
+      @include elegast-navbar-ink(color-contrast($value), 1);
     }
   }
 }
@@ -743,7 +747,7 @@ a:hover {
 // 11. POST-BOOTSTRAP WORKAROUNDS
 // Every remaining cascade correction is collected here. Each note names where
 // the Bootstrap mismatch occurs and what the following selector fixes.
-// Design values from the restored source are unchanged.
+// The base palette, typography, and sizing stay intact; only named contrast states are corrected.
 // ============================================================================
 
 // 11.1 Local color-mode containers
@@ -879,4 +883,140 @@ a:hover {
   --bs-table-active-color: var(--elegast-table-primary-color);
   --bs-table-hover-bg: var(--elegast-table-primary-hover-bg);
   --bs-table-hover-color: var(--elegast-table-primary-color);
+  // Secondary utilities inside a selected row inherit the row's readable foreground.
+  --bs-secondary-color: var(--elegast-table-primary-color);
+  --bs-secondary-color-rgb: var(--elegast-table-primary-color-rgb);
+  --bs-tertiary-color: var(--elegast-table-primary-color);
+  --bs-tertiary-color-rgb: var(--elegast-table-primary-color-rgb);
+}
+
+// 11.9 Light surfaces inside dark color mode
+// Fixed light backgrounds do not switch Bootstrap's inherited semantic colors.
+// Restore the light-mode text, link, form, and outline-control tokens inside
+// those surfaces. Same-element and nested fixed-light utilities are both covered.
+:is(
+  [data-bs-theme="dark"] .bg-light,
+  [data-bs-theme="dark"] .bg-white,
+  .bg-light[data-bs-theme="dark"],
+  .bg-white[data-bs-theme="dark"]
+) {
+  color-scheme: light;
+  color: #{$gray-900};
+  --bs-body-bg: #{$white};
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color: #{$gray-900};
+  --bs-body-color-rgb: 26, 26, 26;
+  --bs-emphasis-color: #{$gray-900};
+  --bs-emphasis-color-rgb: 26, 26, 26;
+  --bs-secondary-color: #626a70;
+  --bs-secondary-color-rgb: 98, 106, 112;
+  --bs-tertiary-color: #6c727d;
+  --bs-tertiary-color-rgb: 108, 114, 125;
+  --bs-secondary-bg: #{$gray-200};
+  --bs-secondary-bg-rgb: 247, 247, 249;
+  --bs-tertiary-bg: #{$gray-100};
+  --bs-tertiary-bg-rgb: 248, 249, 250;
+  --bs-border-color: #{$gray-400};
+  --bs-border-color-translucent: rgba(26, 26, 26, .2);
+  --bs-link-color: #{$gray-800};
+  --bs-link-color-rgb: 52, 58, 64;
+  --bs-link-hover-color: #{$gray-900};
+  --bs-link-hover-color-rgb: 26, 26, 26;
+  --bs-focus-ring-color: rgba(0, 0, 0, .25);
+  --bs-form-valid-color: #2f7048;
+  --bs-form-valid-border-color: #4bbf73;
+  --bs-form-invalid-color: #b02a37;
+  --bs-form-invalid-border-color: #d9534f;
+  --bs-primary-text-emphasis: #{$gray-900};
+  --bs-secondary-text-emphasis: #2b2f32;
+  --bs-success-text-emphasis: #1e4c2e;
+  --bs-info-text-emphasis: #0c3e53;
+  --bs-warning-text-emphasis: #60451f;
+  --bs-danger-text-emphasis: #571f1f;
+  --bs-light-text-emphasis: #{$gray-700};
+  --bs-dark-text-emphasis: #{$gray-700};
+
+  --elegast-input-bg: #{$gray-200};
+  --elegast-form-check-bg: #{$gray-200};
+  --elegast-navbar-color: rgba(26, 26, 26, .75);
+  --elegast-navbar-hover-color: #{$gray-900};
+  --elegast-navbar-disabled-color: rgba(26, 26, 26, .35);
+  --elegast-navbar-active-color: #{$gray-900};
+  --elegast-navbar-brand-color: #{$gray-900};
+  --elegast-navbar-brand-hover-color: #000;
+  --elegast-navbar-toggler-border-color: rgba(26, 26, 26, .2);
+  --elegast-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2826, 26, 26, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  --elegast-primary-button-color: #{$white};
+  --elegast-primary-button-bg: #{$black};
+  --elegast-primary-button-border: #{$black};
+  --elegast-primary-button-hover-color: #{$white};
+  --elegast-primary-button-hover-bg: #{$gray-800};
+  --elegast-primary-button-hover-border: #{$gray-800};
+  --elegast-primary-button-active-color: #{$white};
+  --elegast-primary-button-active-bg: #{$gray-700};
+  --elegast-primary-button-active-border: #{$gray-700};
+  --elegast-primary-button-disabled-color: #{$gray-900};
+  --elegast-primary-button-disabled-bg: #{$gray-300};
+  --elegast-primary-button-disabled-border: #{$gray-300};
+  --elegast-primary-button-focus-rgb: 0, 0, 0;
+  --elegast-secondary-button-color: #{$gray-900};
+  --elegast-secondary-button-bg: #{$white};
+  --elegast-secondary-button-border: #888;
+  --elegast-secondary-button-hover-color: #{$gray-900};
+  --elegast-secondary-button-hover-bg: #{$gray-200};
+  --elegast-secondary-button-hover-border: #888;
+  --elegast-secondary-button-active-color: #{$gray-900};
+  --elegast-secondary-button-active-bg: #{$gray-300};
+  --elegast-secondary-button-active-border: #{$gray-300};
+  --elegast-secondary-button-disabled-color: #{$gray-700};
+  --elegast-secondary-button-disabled-bg: #{$gray-100};
+  --elegast-secondary-button-disabled-border: #{$gray-400};
+
+  --elegast-success-text: #2f7048;
+  --elegast-success-text-rgb: 47, 112, 72;
+  --elegast-info-text: #176b8a;
+  --elegast-info-text-rgb: 23, 107, 138;
+  --elegast-warning-text: #7a5000;
+  --elegast-warning-text-rgb: 122, 80, 0;
+  --elegast-danger-text: #b02a37;
+  --elegast-danger-text-rgb: 176, 42, 55;
+
+  --elegast-outline-primary-color: #{$gray-900};
+  --elegast-outline-primary-border: #{$gray-900};
+  --elegast-outline-primary-hover-color: #{$white};
+  --elegast-outline-primary-hover-bg: #{$gray-900};
+  --elegast-outline-primary-hover-border: #{$gray-900};
+  --elegast-outline-primary-active-color: #{$white};
+  --elegast-outline-primary-active-bg: #{$gray-800};
+  --elegast-outline-primary-active-border: #{$gray-800};
+  --elegast-outline-primary-focus-rgb: 0, 0, 0;
+  --elegast-outline-secondary-color: #{$gray-700};
+  --elegast-outline-secondary-border: #888;
+  --elegast-outline-secondary-hover-color: #{$gray-900};
+  --elegast-outline-secondary-hover-bg: #{$gray-200};
+  --elegast-outline-secondary-hover-border: #888;
+  --elegast-outline-secondary-active-color: #{$gray-900};
+  --elegast-outline-secondary-active-bg: #{$gray-300};
+  --elegast-outline-secondary-active-border: #{$gray-400};
+  --elegast-control-focus-shadow: 0 0 0 .25rem rgba(0, 0, 0, .25);
+  --elegast-range-focus-shadow: 0 0 0 1px var(--bs-body-bg), 0 0 0 .25rem rgba(0, 0, 0, .25);
+
+  .text-primary,
+  &.text-primary {
+    color: rgba(0, 0, 0, var(--bs-text-opacity, 1)) !important;
+  }
+
+  .link-primary,
+  &.link-primary {
+    color: rgba(52, 58, 64, var(--bs-link-opacity, 1)) !important;
+    text-decoration-color: rgba(52, 58, 64, var(--bs-link-underline-opacity, 1)) !important;
+  }
+
+  .link-primary:hover,
+  .link-primary:focus,
+  &.link-primary:hover,
+  &.link-primary:focus {
+    color: rgba(26, 26, 26, var(--bs-link-opacity, 1)) !important;
+    text-decoration-color: rgba(26, 26, 26, var(--bs-link-underline-opacity, 1)) !important;
+  }
 }
