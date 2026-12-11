@@ -1,11 +1,23 @@
-// ============================================================
-// theme.scss — единый исходник темы
-// Bootstrap 5.3.3 + Bootswatch Lux 5.3.3 + кастомные правки
-// Сборка: build.bat  =>  sass theme.scss theme.css
-// ============================================================
+// ============================================================================
+// THEME.SCSS — COMPLETE BOOTSTRAP 5.3.3 + BOOTSWATCH LUX SOURCE
+// Build with build.bat in this folder. The output file is theme.css.
+//
+// HOW TO READ THIS FILE
+// 1. Sass helpers and design tokens come first.
+// 2. Local variable overrides are set before Bootstrap generates component CSS.
+// 3. The Bootstrap import stack builds the reset, layout, forms, components,
+//    helpers, and utility classes in the order required by the framework.
+// 4. Bootswatch Lux adds its visual layer after Bootstrap.
+// 5. Local light/dark styles and component corrections follow the vendor layers.
+// 6. The final POST-BOOTSTRAP WORKAROUNDS section explains the cascade traps.
+//
+// Every included source section names its file and explains its purpose.
+// Detailed Bootstrap comments are kept because they document individual APIs.
+// ==========================================================================
 
 // ============================================================
-// [включено: bootstrap/_functions.scss]
+// SOURCE SECTION: bootstrap/_functions.scss
+// PURPOSE: Provides Sass math and color calculations used by later sections.
 // ============================================================
 // Bootstrap functions
 //
@@ -312,7 +324,8 @@ $_luminance-list: .0008 .001 .0011 .0013 .0015 .0017 .002 .0022 .0025 .0027 .003
 
 
 // ============================================================
-// [включено: _variables.scss]
+// SOURCE SECTION: _variables.scss
+// PURPOSE: Bootswatch Lux design tokens. They load before Bootstrap defaults, so Bootstrap variables marked !default keep these earlier values.
 // ============================================================
 // Lux 5.3.3
 // Bootswatch
@@ -441,7 +454,8 @@ $popover-header-color:              var(--bs-popover-header-color) !default;
 $toast-header-background-color:     transparent !default;
 
 // ============================================================
-// [включено: _my-variables.scss]
+// SOURCE SECTION: _my-variables.scss
+// PURPOSE: Local design overrides for spacing, typography, controls, tables, and navigation. Bootstrap uses them when it generates CSS.
 // ============================================================
 // =========================================================
 // GLOBAL SPACER NORMALIZER
@@ -468,98 +482,52 @@ $spacers: (
 
 
 
-// Base font size
-// bootstrap variable: (Не определено)
-// lux variable: 0.9375rem
+// BASE TEXT SIZE: Bootstrap derives body text and many controls from this value. At a 16px root size, .9375rem equals 15px.
 /*$font-size-base:              0.8375rem;*/
 $font-size-base:              0.9375rem;
 
-// Headings: reduced sizes and standard weight
-// bootstrap variable: 2rem
-// lux variable: 2rem
+// HEADING SCALE: These rem sizes create a compact hierarchy instead of the larger default Bootstrap scale.
 $h1-font-size:                2rem;
-// bootstrap variable: 1.75rem
-// lux variable: 1.75rem
 $h2-font-size:                1.75rem;
-// bootstrap variable: 1.5rem
-// lux variable: 1.5rem
 $h3-font-size:                1.5rem;
-// bootstrap variable: 1.25rem
-// lux variable: 1.25rem
 $h4-font-size:                1.25rem;
-// bootstrap variable: 1rem
-// lux variable: 1rem
 $h5-font-size:                1rem;
-// bootstrap variable: .75rem
-// lux variable: 0.75rem
 $h6-font-size:                0.75rem;
-// bootstrap variable: 600
-// lux variable: 500
 $headings-font-weight:        500;
-// bootstrap variable: $gray-900
-// lux variable: inherit
 $headings-color:              inherit;
 
 
 
-// Buttons: compact paddings, lighter font weight
-// bootstrap variable: 600
-// lux variable: 400
+// BUTTONS: Shared padding values keep sizes predictable; the normal font weight is lighter than the default Bootswatch font weight.
 $btn-font-weight:             400;
-// bootstrap variable: 1.5rem
-// lux variable: 1.5
 $btn-line-height:             1.5;
-// bootstrap variable: .75rem
-// lux variable: .375rem
-$input-btn-padding-y:         0.5625rem; // Среднее между 0.75rem и 0.375rem
-// bootstrap variable: 1.5rem
-// lux variable: .75rem
-$input-btn-padding-x:         1.125rem; // Среднее между 1.5rem и 0.75rem
-// bootstrap variable: .5rem
-// lux variable: .25rem
-$input-btn-padding-y-sm:      0.375rem; // Среднее между 0.5rem и 0.25rem
-// bootstrap variable: 1rem
-// lux variable: .5rem
-$input-btn-padding-x-sm:      0.75rem; // Среднее между 1rem и 0.5rem
-// bootstrap variable: 2rem
-// lux variable: .5rem
-$input-btn-padding-y-lg:      1.25rem; // Среднее между 2rem и 0.5rem
-// bootstrap variable: 2rem
-// lux variable: 1rem
-$input-btn-padding-x-lg:      1.5rem; // Среднее между 2rem и 1rem
+$input-btn-padding-y:         0.5625rem; // Midpoint between 0.75rem and 0.375rem
+$input-btn-padding-x:         1.125rem; // Midpoint between 1.5rem and 0.75rem
+$input-btn-padding-y-sm:      0.375rem; // Midpoint between 0.5rem and 0.25rem
+$input-btn-padding-x-sm:      0.75rem; // Midpoint between 1rem and 0.5rem
+$input-btn-padding-y-lg:      1.25rem; // Midpoint between 2rem and 0.5rem
+$input-btn-padding-x-lg:      1.5rem; // Midpoint between 2rem and 1rem
 
 
-// Form elements: tight spacing and thin borders
-// bootstrap variable: 1.5
-// lux variable: 1.5
+// FORMS: Keep field text on the same line-height scale as buttons.
 $input-line-height:           1.5;
-// bootstrap variable: 0
-// lux variable: 1px
 $input-btn-border-width:      0px; 
 
 
 
-// Tables: invisible borders for clean look
-// bootstrap variable: rgba(0, 0, 0, .05)
-// lux variable: transparent
-$table-border-color:          transparent; // Здесь нет усреднения, так как это цвета
+// TABLES: Remove default cell dividers for a cleaner surface.
+$table-border-color:          transparent; // Hide visible cell dividers without changing the table layout.
 
 
 
-// Navbar: reduced vertical padding, default color fallback
-// bootstrap variable: 1.5rem
-// lux variable: 0.5rem
-$navbar-padding-y:            1rem; // Среднее между 1.5rem и 0.5rem
-// bootstrap variable: $white
-// lux variable: inherit
-$navbar-dark-hover-color:     inherit; // Здесь нет усреднения, так как это цвета
-// bootstrap variable: $gray-900
-// lux variable: inherit
-$navbar-light-hover-color:    inherit; // Здесь нет усреднения, так как это цвета
+// NAVBAR: Reduce height and inherit link colors from the surrounding surface.
+$navbar-padding-y:            1rem; // Midpoint between 1.5rem and 0.5rem
+$navbar-dark-hover-color:     inherit; // Inherit the current navbar text color instead of forcing white.
+$navbar-light-hover-color:    inherit; // Inherit the current navbar text color so links fit their surface.
 
 
 
-// Button base styles derived from input button variables
+// BUTTON BASE VALUES: Copy shared input/button settings into the variables used by Bootstrap button generator.
 $btn-font-size: $font-size-base;
 $input-font-size: $font-size-base;
 $btn-padding-y: $input-btn-padding-y;
@@ -568,7 +536,7 @@ $btn-border-width: $input-btn-border-width;
 $btn-line-height: $input-line-height;
 
 
-// Accordion and card variables
+// ACCORDION AND CARD SPACING: Set the inner padding for these two component families.
 $accordion-body-padding-y: 1rem;
 $accordion-body-padding-x: 0.75rem;
 
@@ -579,7 +547,8 @@ $accordion-btn-padding-x: 1rem;
 
 
 // ============================================================
-// [включено: bootstrap/_variables.scss]
+// SOURCE SECTION: bootstrap/_variables.scss
+// PURPOSE: Bootstrap default Sass variables. The !default flag means an earlier theme value wins.
 // ============================================================
 // Variables
 //
@@ -2334,7 +2303,8 @@ $pre-color:                         null !default;
 
 
 // ============================================================
-// [включено: bootstrap/_variables-dark.scss]
+// SOURCE SECTION: bootstrap/_variables-dark.scss
+// PURPOSE: Default Sass values for dark mode. The browser still needs data-bs-theme="dark" to activate dark mode.
 // ============================================================
 // Dark color mode variables
 //
@@ -2427,15 +2397,18 @@ $accordion-button-active-icon-dark:  url("data:image/svg+xml,<svg xmlns='http://
 
 
 // ============================================================
-// [включено: bootstrap/_variables-dark.scss]
+// SOURCE SECTION: bootstrap/_variables-dark.scss
+// PURPOSE: Default Sass values for dark mode. The browser still needs data-bs-theme="dark" to activate dark mode.
 // ============================================================
 
 // ============================================================
-// [включено: bootstrap/bootstrap.scss]
+// SOURCE SECTION: bootstrap/bootstrap.scss
+// PURPOSE: The main import stack. Functions and variables must load before maps, mixins, and component CSS use them.
 // ============================================================
 
 // ============================================================
-// [включено: bootstrap/mixins/_banner.scss]
+// SOURCE SECTION: bootstrap/mixins/_banner.scss
+// PURPOSE: Adds the standard Bootstrap banner and license comment to the compiled CSS.
 // ============================================================
 @mixin bsBanner($file) {
   /*!
@@ -2452,19 +2425,23 @@ $accordion-button-active-icon-dark:  url("data:image/svg+xml,<svg xmlns='http://
 // Configuration
 
 // ============================================================
-// [включено: bootstrap/_functions.scss]
+// SOURCE SECTION: bootstrap/_functions.scss
+// PURPOSE: Provides Sass math and color calculations used by later sections.
 // ============================================================
 
 // ============================================================
-// [включено: bootstrap/_variables.scss]
+// SOURCE SECTION: bootstrap/_variables.scss
+// PURPOSE: Bootstrap default Sass variables. The !default flag means an earlier theme value wins.
 // ============================================================
 
 // ============================================================
-// [включено: bootstrap/_variables-dark.scss]
+// SOURCE SECTION: bootstrap/_variables-dark.scss
+// PURPOSE: Default Sass values for dark mode. The browser still needs data-bs-theme="dark" to activate dark mode.
 // ============================================================
 
 // ============================================================
-// [включено: bootstrap/_maps.scss]
+// SOURCE SECTION: bootstrap/_maps.scss
+// PURPOSE: Collects related tokens into maps for variants and utility generation.
 // ============================================================
 // Re-assigned maps
 //
@@ -2643,7 +2620,8 @@ $gutters: $spacers !default;
 
 
 // ============================================================
-// [включено: bootstrap/_mixins.scss]
+// SOURCE SECTION: bootstrap/_mixins.scss
+// PURPOSE: Loads reusable Sass recipes; a recipe outputs CSS only when another block includes it.
 // ============================================================
 // Toggles
 //
@@ -2652,7 +2630,8 @@ $gutters: $spacers !default;
 // Vendor
 
 // ============================================================
-// [включено: bootstrap/vendor/_rfs.scss]
+// SOURCE SECTION: bootstrap/vendor/_rfs.scss
+// PURPOSE: Responsive Font Sizes: smoothly scales selected sizes across viewport widths.
 // ============================================================
 // stylelint-disable scss/dimension-no-non-numeric-values
 
@@ -3007,7 +2986,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 // Deprecate
 
 // ============================================================
-// [включено: bootstrap/mixins/_deprecate.scss]
+// SOURCE SECTION: bootstrap/mixins/_deprecate.scss
+// PURPOSE: Warns about Sass APIs that Bootstrap plans to remove or replace.
 // ============================================================
 // Deprecate mixin
 //
@@ -3024,7 +3004,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 // Helpers
 
 // ============================================================
-// [включено: bootstrap/mixins/_breakpoints.scss]
+// SOURCE SECTION: bootstrap/mixins/_breakpoints.scss
+// PURPOSE: Builds responsive media queries from named screen widths.
 // ============================================================
 // Breakpoint viewport sizes and media queries.
 //
@@ -3156,7 +3137,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_color-mode.scss]
+// SOURCE SECTION: bootstrap/mixins/_color-mode.scss
+// PURPOSE: Scopes styles to a selected mode, such as light or dark.
 // ============================================================
 // scss-docs-start color-mode-mixin
 @mixin color-mode($mode: light, $root: false) {
@@ -3182,7 +3164,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_color-scheme.scss]
+// SOURCE SECTION: bootstrap/mixins/_color-scheme.scss
+// PURPOSE: Hints to the browser which native color scheme to use.
 // ============================================================
 // scss-docs-start mixin-color-scheme
 @mixin color-scheme($name) {
@@ -3194,7 +3177,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_image.scss]
+// SOURCE SECTION: bootstrap/mixins/_image.scss
+// PURPOSE: Defines image sizing and alignment rules.
 // ============================================================
 // Image Mixins
 // - Responsive image
@@ -3215,7 +3199,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_resize.scss]
+// SOURCE SECTION: bootstrap/mixins/_resize.scss
+// PURPOSE: Defines resize behavior for elements such as textareas.
 // ============================================================
 // Resize anything
 
@@ -3226,7 +3211,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_visually-hidden.scss]
+// SOURCE SECTION: bootstrap/mixins/_visually-hidden.scss
+// PURPOSE: Keeps content available to assistive technology while hiding it visually.
 // ============================================================
 // stylelint-disable declaration-no-important
 
@@ -3264,7 +3250,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_reset-text.scss]
+// SOURCE SECTION: bootstrap/mixins/_reset-text.scss
+// PURPOSE: Resets inherited typography so a component starts with predictable text styles.
 // ============================================================
 @mixin reset-text {
   font-family: $font-family-base;
@@ -3286,7 +3273,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_text-truncate.scss]
+// SOURCE SECTION: bootstrap/mixins/_text-truncate.scss
+// PURPOSE: Clips long text and displays an ellipsis.
 // ============================================================
 // Text truncate
 // Requires inline-block or block for proper styling
@@ -3301,7 +3289,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 // Utilities
 
 // ============================================================
-// [включено: bootstrap/mixins/_utilities.scss]
+// SOURCE SECTION: bootstrap/mixins/_utilities.scss
+// PURPOSE: Defines the Sass recipes used to generate Bootstrap utility classes.
 // ============================================================
 // Utility generator
 // Used to generate utilities & print utilities
@@ -3405,7 +3394,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 // Components
 
 // ============================================================
-// [включено: bootstrap/mixins/_backdrop.scss]
+// SOURCE SECTION: bootstrap/mixins/_backdrop.scss
+// PURPOSE: Defines the dimmed overlay behind dialogs and slide-in panels.
 // ============================================================
 // Shared between modals and offcanvases
 @mixin overlay-backdrop($zindex, $backdrop-bg, $backdrop-opacity) {
@@ -3424,7 +3414,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_buttons.scss]
+// SOURCE SECTION: bootstrap/mixins/_buttons.scss
+// PURPOSE: Generates button colors and interactive states.
 // ============================================================
 // Button variants
 //
@@ -3499,7 +3490,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_caret.scss]
+// SOURCE SECTION: bootstrap/mixins/_caret.scss
+// PURPOSE: Draws the small arrows used by menus and controls.
 // ============================================================
 // scss-docs-start caret-mixins
 @mixin caret-down($width: $caret-width) {
@@ -3573,7 +3565,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_pagination.scss]
+// SOURCE SECTION: bootstrap/mixins/_pagination.scss
+// PURPOSE: Styles page-navigation links and their states.
 // ============================================================
 // Pagination
 
@@ -3588,7 +3581,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_lists.scss]
+// SOURCE SECTION: bootstrap/mixins/_lists.scss
+// PURPOSE: Provides reusable list resets and layout helpers.
 // ============================================================
 // Lists
 
@@ -3600,7 +3594,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_forms.scss]
+// SOURCE SECTION: bootstrap/mixins/_forms.scss
+// PURPOSE: Defines shared form-control, validation, and sizing recipes.
 // ============================================================
 // This mixin uses an `if()` technique to be compatible with Dart Sass
 // See https://github.com/sass/sass/issues/1873#issuecomment-152293725 for more details
@@ -3768,7 +3763,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_table-variants.scss]
+// SOURCE SECTION: bootstrap/mixins/_table-variants.scss
+// PURPOSE: Generates colors for striped, active, and hovered table rows.
 // ============================================================
 // scss-docs-start table-variant
 @mixin table-variant($state, $background) {
@@ -3799,7 +3795,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 // Skins
 
 // ============================================================
-// [включено: bootstrap/mixins/_border-radius.scss]
+// SOURCE SECTION: bootstrap/mixins/_border-radius.scss
+// PURPOSE: Applies corner radii while respecting the rounded-corners setting.
 // ============================================================
 // stylelint-disable property-disallowed-list
 // Single side border-radius
@@ -3882,7 +3879,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_box-shadow.scss]
+// SOURCE SECTION: bootstrap/mixins/_box-shadow.scss
+// PURPOSE: Defines reusable shadow values and output.
 // ============================================================
 @mixin box-shadow($shadow...) {
   @if $enable-shadows {
@@ -3905,7 +3903,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_gradients.scss]
+// SOURCE SECTION: bootstrap/mixins/_gradients.scss
+// PURPOSE: Creates reusable gradient backgrounds.
 // ============================================================
 // Gradients
 
@@ -3957,7 +3956,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_transition.scss]
+// SOURCE SECTION: bootstrap/mixins/_transition.scss
+// PURPOSE: Defines animation timing for component state changes.
 // ============================================================
 // stylelint-disable property-disallowed-list
 @mixin transition($transition...) {
@@ -3990,7 +3990,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 // Layout
 
 // ============================================================
-// [включено: bootstrap/mixins/_clearfix.scss]
+// SOURCE SECTION: bootstrap/mixins/_clearfix.scss
+// PURPOSE: Makes a parent contain floated children.
 // ============================================================
 // scss-docs-start clearfix
 @mixin clearfix() {
@@ -4004,7 +4005,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_container.scss]
+// SOURCE SECTION: bootstrap/mixins/_container.scss
+// PURPOSE: Calculates responsive container widths and gutters.
 // ============================================================
 // Container mixins
 
@@ -4020,7 +4022,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/mixins/_grid.scss]
+// SOURCE SECTION: bootstrap/mixins/_grid.scss
+// PURPOSE: Calculates responsive rows, columns, and offsets.
 // ============================================================
 // Grid system
 //
@@ -4177,7 +4180,8 @@ $rfs-mq-property-height: if($rfs-mode == max-media-query, max-height, min-height
 
 
 // ============================================================
-// [включено: bootstrap/_utilities.scss]
+// SOURCE SECTION: bootstrap/_utilities.scss
+// PURPOSE: Defines the Sass recipes used to generate Bootstrap utility classes.
 // ============================================================
 // Utilities
 
@@ -4990,7 +4994,8 @@ $utilities: map-merge(
 // Layout & components
 
 // ============================================================
-// [включено: bootstrap/_root.scss]
+// SOURCE SECTION: bootstrap/_root.scss
+// PURPOSE: Publishes Sass values as CSS variables that can change at runtime.
 // ============================================================
 :root,
 [data-bs-theme="light"] {
@@ -5182,7 +5187,8 @@ $utilities: map-merge(
 
 
 // ============================================================
-// [включено: bootstrap/_reboot.scss]
+// SOURCE SECTION: bootstrap/_reboot.scss
+// PURPOSE: Normalizes browser defaults for common HTML elements.
 // ============================================================
 // stylelint-disable declaration-no-important, selector-no-qualifying-type, property-no-vendor-prefix
 
@@ -5798,7 +5804,8 @@ progress {
 
 
 // ============================================================
-// [включено: bootstrap/_type.scss]
+// SOURCE SECTION: bootstrap/_type.scss
+// PURPOSE: Creates typography styles for headings, paragraphs, lists, and inline text.
 // ============================================================
 //
 // Headings
@@ -5909,7 +5916,8 @@ progress {
 
 
 // ============================================================
-// [включено: bootstrap/_images.scss]
+// SOURCE SECTION: bootstrap/_images.scss
+// PURPOSE: Styles responsive images and thumbnails.
 // ============================================================
 // Responsive images (ensure images don't scale beyond their parents)
 //
@@ -5956,7 +5964,8 @@ progress {
 
 
 // ============================================================
-// [включено: bootstrap/_containers.scss]
+// SOURCE SECTION: bootstrap/_containers.scss
+// PURPOSE: Creates centered page containers with responsive maximum widths.
 // ============================================================
 // Container widths
 //
@@ -6002,7 +6011,8 @@ progress {
 
 
 // ============================================================
-// [включено: bootstrap/_grid.scss]
+// SOURCE SECTION: bootstrap/_grid.scss
+// PURPOSE: Calculates responsive rows, columns, and offsets.
 // ============================================================
 // Row
 //
@@ -6046,7 +6056,8 @@ progress {
 
 
 // ============================================================
-// [включено: bootstrap/_tables.scss]
+// SOURCE SECTION: bootstrap/_tables.scss
+// PURPOSE: Styles table layout, spacing, striping, hover, and color variants.
 // ============================================================
 //
 // Basic Bootstrap table
@@ -6222,11 +6233,13 @@ progress {
 
 
 // ============================================================
-// [включено: bootstrap/_forms.scss]
+// SOURCE SECTION: bootstrap/_forms.scss
+// PURPOSE: Defines shared form-control, validation, and sizing recipes.
 // ============================================================
 
 // ============================================================
-// [включено: bootstrap/forms/_labels.scss]
+// SOURCE SECTION: bootstrap/forms/_labels.scss
+// PURPOSE: Styles labels that describe form controls.
 // ============================================================
 //
 // Labels
@@ -6267,7 +6280,8 @@ progress {
 
 
 // ============================================================
-// [включено: bootstrap/forms/_form-text.scss]
+// SOURCE SECTION: bootstrap/forms/_form-text.scss
+// PURPOSE: Styles helper text for form controls.
 // ============================================================
 //
 // Form text
@@ -6283,7 +6297,8 @@ progress {
 
 
 // ============================================================
-// [включено: bootstrap/forms/_form-control.scss]
+// SOURCE SECTION: bootstrap/forms/_form-control.scss
+// PURPOSE: Styles text inputs and textareas, including placeholder, disabled, and focus states.
 // ============================================================
 //
 // General form controls (plus a few specific high-level interventions)
@@ -6502,7 +6517,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/forms/_form-select.scss]
+// SOURCE SECTION: bootstrap/forms/_form-select.scss
+// PURPOSE: Styles select controls, their arrow, and interaction states.
 // ============================================================
 // Select
 //
@@ -6587,7 +6603,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/forms/_form-check.scss]
+// SOURCE SECTION: bootstrap/forms/_form-check.scss
+// PURPOSE: Styles checkboxes, radio buttons, and switches.
 // ============================================================
 //
 // Check/radio
@@ -6781,7 +6798,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/forms/_form-range.scss]
+// SOURCE SECTION: bootstrap/forms/_form-range.scss
+// PURPOSE: Styles range sliders and their thumbs.
 // ============================================================
 // Range
 //
@@ -6877,7 +6895,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/forms/_floating-labels.scss]
+// SOURCE SECTION: bootstrap/forms/_floating-labels.scss
+// PURPOSE: Floats a label after focus or entry and paints a patch over the field border.
 // ============================================================
 .form-floating {
   position: relative;
@@ -6977,7 +6996,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/forms/_input-group.scss]
+// SOURCE SECTION: bootstrap/forms/_input-group.scss
+// PURPOSE: Joins fields, buttons, and addons while managing shared borders and focus stacking.
 // ============================================================
 //
 // Base styles
@@ -7114,7 +7134,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/forms/_validation.scss]
+// SOURCE SECTION: bootstrap/forms/_validation.scss
+// PURPOSE: Styles valid and invalid controls, icons, and feedback messages.
 // ============================================================
 // Form validation
 //
@@ -7132,7 +7153,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_buttons.scss]
+// SOURCE SECTION: bootstrap/_buttons.scss
+// PURPOSE: Generates button colors and interactive states.
 // ============================================================
 //
 // Base styles
@@ -7353,7 +7375,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_transitions.scss]
+// SOURCE SECTION: bootstrap/_transitions.scss
+// PURPOSE: Styles fading and collapsing transitions.
 // ============================================================
 .fade {
   @include transition($transition-fade);
@@ -7385,7 +7408,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_dropdown.scss]
+// SOURCE SECTION: bootstrap/_dropdown.scss
+// PURPOSE: Styles dropdown menus, items, dividers, and their open state.
 // ============================================================
 // The dropdown wrapper (`<div>`)
 .dropup,
@@ -7640,7 +7664,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_button-group.scss]
+// SOURCE SECTION: bootstrap/_button-group.scss
+// PURPOSE: Joins buttons while aligning their shared borders.
 // ============================================================
 // Make the div behave like a button
 .btn-group,
@@ -7787,7 +7812,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_nav.scss]
+// SOURCE SECTION: bootstrap/_nav.scss
+// PURPOSE: Styles navigation links, tabs, and pills.
 // ============================================================
 // Base class
 //
@@ -7989,7 +8015,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_navbar.scss]
+// SOURCE SECTION: bootstrap/_navbar.scss
+// PURPOSE: Styles responsive navigation bars and the collapsed mobile layout.
 // ============================================================
 // Navbar
 //
@@ -8283,7 +8310,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_card.scss]
+// SOURCE SECTION: bootstrap/_card.scss
+// PURPOSE: Styles card surfaces and their header, body, and footer areas.
 // ============================================================
 //
 // Base styles
@@ -8527,7 +8555,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_accordion.scss]
+// SOURCE SECTION: bootstrap/_accordion.scss
+// PURPOSE: Styles expandable sections and their open and closed states.
 // ============================================================
 //
 // Base styles
@@ -8690,7 +8719,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_breadcrumb.scss]
+// SOURCE SECTION: bootstrap/_breadcrumb.scss
+// PURPOSE: Styles the current page path and its separators.
 // ============================================================
 .breadcrumb {
   // scss-docs-start breadcrumb-css-vars
@@ -8735,7 +8765,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_pagination.scss]
+// SOURCE SECTION: bootstrap/_pagination.scss
+// PURPOSE: Styles page-navigation links and their states.
 // ============================================================
 .pagination {
   // scss-docs-start pagination-css-vars
@@ -8849,7 +8880,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_badge.scss]
+// SOURCE SECTION: bootstrap/_badge.scss
+// PURPOSE: Styles small labels and count indicators.
 // ============================================================
 // Base class
 //
@@ -8892,7 +8924,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_alert.scss]
+// SOURCE SECTION: bootstrap/_alert.scss
+// PURPOSE: Styles status messages and dismissible alerts.
 // ============================================================
 //
 // Base styles
@@ -8965,7 +8998,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_progress.scss]
+// SOURCE SECTION: bootstrap/_progress.scss
+// PURPOSE: Styles progress tracks and filled bars.
 // ============================================================
 // Disable animation if transitions are disabled
 
@@ -9038,7 +9072,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_list-group.scss]
+// SOURCE SECTION: bootstrap/_list-group.scss
+// PURPOSE: Styles stacked lists and their active, disabled, and interactive states.
 // ============================================================
 // Base class
 //
@@ -9240,7 +9275,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_close.scss]
+// SOURCE SECTION: bootstrap/_close.scss
+// PURPOSE: Styles the dismiss button icon used by several components.
 // ============================================================
 // Transparent background and border properties included for button version.
 // iOS requires the button element instead of an anchor tag.
@@ -9308,7 +9344,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_toasts.scss]
+// SOURCE SECTION: bootstrap/_toasts.scss
+// PURPOSE: Styles temporary notifications and their containers.
 // ============================================================
 .toast {
   // scss-docs-start toast-css-vars
@@ -9386,7 +9423,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_modal.scss]
+// SOURCE SECTION: bootstrap/_modal.scss
+// PURPOSE: Styles dialog panels, overlays, and backdrops.
 // ============================================================
 // stylelint-disable function-disallowed-list
 
@@ -9627,7 +9665,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_tooltip.scss]
+// SOURCE SECTION: bootstrap/_tooltip.scss
+// PURPOSE: Styles small contextual hints attached to an element.
 // ============================================================
 // Base class
 .tooltip {
@@ -9751,7 +9790,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_popover.scss]
+// SOURCE SECTION: bootstrap/_popover.scss
+// PURPOSE: Styles larger contextual panels attached to an element.
 // ============================================================
 .popover {
   // scss-docs-start popover-css-vars
@@ -9952,7 +9992,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_carousel.scss]
+// SOURCE SECTION: bootstrap/_carousel.scss
+// PURPOSE: Styles sliding content, controls, indicators, and transitions.
 // ============================================================
 // Notes on the classes:
 //
@@ -10193,7 +10234,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_spinners.scss]
+// SOURCE SECTION: bootstrap/_spinners.scss
+// PURPOSE: Styles loading indicators.
 // ============================================================
 //
 // Rotating border
@@ -10283,7 +10325,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_offcanvas.scss]
+// SOURCE SECTION: bootstrap/_offcanvas.scss
+// PURPOSE: Styles slide-in panels and their backdrops.
 // ============================================================
 // stylelint-disable function-disallowed-list
 
@@ -10431,7 +10474,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/_placeholders.scss]
+// SOURCE SECTION: bootstrap/_placeholders.scss
+// PURPOSE: Styles loading skeletons.
 // ============================================================
 .placeholder {
   display: inline-block;
@@ -10489,11 +10533,13 @@ textarea {
 // Helpers
 
 // ============================================================
-// [включено: bootstrap/_helpers.scss]
+// SOURCE SECTION: bootstrap/_helpers.scss
+// PURPOSE: Loads small layout and accessibility helper classes.
 // ============================================================
 
 // ============================================================
-// [включено: bootstrap/helpers/_clearfix.scss]
+// SOURCE SECTION: bootstrap/helpers/_clearfix.scss
+// PURPOSE: Makes a parent contain floated children.
 // ============================================================
 .clearfix {
   @include clearfix();
@@ -10501,7 +10547,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/helpers/_color-bg.scss]
+// SOURCE SECTION: bootstrap/helpers/_color-bg.scss
+// PURPOSE: Adds text-and-background helpers with a contrast-aware foreground.
 // ============================================================
 // All-caps `RGBA()` function used because of this Sass bug: https://github.com/sass/node-sass/issues/2251
 @each $color, $value in $theme-colors {
@@ -10513,7 +10560,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/helpers/_colored-links.scss]
+// SOURCE SECTION: bootstrap/helpers/_colored-links.scss
+// PURPOSE: Adds link color helpers from the theme palette.
 // ============================================================
 // All-caps `RGBA()` function used because of this Sass bug: https://github.com/sass/node-sass/issues/2251
 @each $color, $value in $theme-colors {
@@ -10548,7 +10596,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/helpers/_focus-ring.scss]
+// SOURCE SECTION: bootstrap/helpers/_focus-ring.scss
+// PURPOSE: Adds a visible keyboard focus-ring utility.
 // ============================================================
 .focus-ring:focus {
   outline: 0;
@@ -10558,7 +10607,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/helpers/_icon-link.scss]
+// SOURCE SECTION: bootstrap/helpers/_icon-link.scss
+// PURPOSE: Aligns an icon beside link text.
 // ============================================================
 .icon-link {
   display: inline-flex;
@@ -10588,7 +10638,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/helpers/_ratio.scss]
+// SOURCE SECTION: bootstrap/helpers/_ratio.scss
+// PURPOSE: Keeps embedded content inside a chosen aspect ratio.
 // ============================================================
 // Credit: Nicolas Gallagher and SUIT CSS.
 
@@ -10619,7 +10670,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/helpers/_position.scss]
+// SOURCE SECTION: bootstrap/helpers/_position.scss
+// PURPOSE: Adds corner, edge, and center positioning helpers.
 // ============================================================
 // Shorthand
 
@@ -10660,7 +10712,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/helpers/_stacks.scss]
+// SOURCE SECTION: bootstrap/helpers/_stacks.scss
+// PURPOSE: Adds horizontal and vertical flex layouts with consistent gaps.
 // ============================================================
 // scss-docs-start stacks
 .hstack {
@@ -10680,7 +10733,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/helpers/_visually-hidden.scss]
+// SOURCE SECTION: bootstrap/helpers/_visually-hidden.scss
+// PURPOSE: Keeps content available to assistive technology while hiding it visually.
 // ============================================================
 //
 // Visually hidden
@@ -10693,7 +10747,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/helpers/_stretched-link.scss]
+// SOURCE SECTION: bootstrap/helpers/_stretched-link.scss
+// PURPOSE: Extends a link hit area over its positioned parent.
 // ============================================================
 //
 // Stretched link
@@ -10713,7 +10768,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/helpers/_text-truncation.scss]
+// SOURCE SECTION: bootstrap/helpers/_text-truncation.scss
+// PURPOSE: Clips long text and displays an ellipsis.
 // ============================================================
 //
 // Text truncation
@@ -10725,7 +10781,8 @@ textarea {
 
 
 // ============================================================
-// [включено: bootstrap/helpers/_vr.scss]
+// SOURCE SECTION: bootstrap/helpers/_vr.scss
+// PURPOSE: Adds the vertical-rule helper used to separate inline items.
 // ============================================================
 .vr {
   display: inline-block;
@@ -10741,7 +10798,8 @@ textarea {
 // Utilities
 
 // ============================================================
-// [включено: bootstrap/utilities/_api.scss]
+// SOURCE SECTION: bootstrap/utilities/_api.scss
+// PURPOSE: Reads the utility map and emits responsive utility classes used in HTML.
 // ============================================================
 // Loop over each breakpoint
 @each $breakpoint in map-keys($grid-breakpoints) {
@@ -10795,14 +10853,15 @@ textarea {
 
 
 // ============================================================
-// [включено: _bootswatch.scss]
+// SOURCE SECTION: _bootswatch.scss
+// PURPOSE: Bootswatch Lux visual layer. It runs after Bootstrap and can replace colors, spacing, typography, and component states.
 // ============================================================
 /*!
  * Bootswatch v5.3.x (https://bootswatch.com)
- * Lux Theme heavily modified by [Твоё Имя/Ник]
+ * Bootswatch Lux theme with local custom modifications.
  * Licensed under MIT (https://github.com/thomaspark/bootswatch/blob/master/LICENSE)
  */
-// Lux 5.3.3+mod
+// Bootswatch Lux 5.3.3 with local custom modifications.
 // Bootswatch
 
 
@@ -11111,16 +11170,17 @@ th {
 
 
 // ============================================================
-// [включено: _my-styles.scss]
+// SOURCE SECTION: _my-styles.scss
+// PURPOSE: Local general corrections. They run after Bootstrap and Bootswatch so they can restore the intended design.
 // ============================================================
-// --- Настройка CSS-переменных Bootstrap ---
-// Чтобы изменить --bs-primary-bg-subtle, объявляем его в :root
+// CONFIGURE BOOTSTRAP CSS CUSTOM PROPERTIES
+// Define --bs-primary-bg-subtle on :root to change it across the page.
 :root {
-  --bs-primary-bg-subtle: #f5f5f6; // Выберите здесь желаемый цвет, например, очень светло-голубой
-  // Или, если вы хотите использовать существующую Sass-переменную для цвета:
-  // --bs-primary-bg-subtle: #{$my-custom-subtle-color}; // Предполагая, что $my-custom-subtle-color определена
+  --bs-primary-bg-subtle: #f5f5f6; // Choose the color you want here, for example a very light blue
+  // Or reference an existing Sass color variable instead:
+  // --bs-primary-bg-subtle: #{$my-custom-subtle-color}; // assuming $my-custom-subtle-color has already been defined
 
-  /* Это переопределит базовую переменную для всех компонентов, использующих её */
+  /* This overrides the base property for every component that uses it. */
     --bs-navbar-padding-y: 0.5rem;
 }
 
@@ -11129,51 +11189,51 @@ th {
 
 
 // _custom_table_reset.scss
-// Этот файл переопределяет специфические стили таблиц из _bootswatch.scss (Lux)
-// и возвращает их к стандартным значениям Bootstrap.
+// This block overrides table styles from _bootswatch.scss.
+// It restores Bootstrap-like table typography and spacing.
 
 // ===========================================================================
-// Переопределение стилей заголовков таблицы (<th>)
+// TABLE HEADERS: Reset the size and case of table headings.
 // ===========================================================================
 th {
-  // Отменяем font-size, чтобы он наследовался от body или h-тегов (если применимо),
-  // как в стандартном Bootstrap, или от $font-size-base
-  font-size: $font-size-base !important; // Используем !important, чтобы перебить специфичность .table th
+  // Reset font-size so the table heading inherits the surrounding text size,
+  // matching normal Bootstrap inheritance behavior.
+  font-size: $font-size-base !important; // !important is used to beat the more specific Bootswatch .table th rule
 
-  // Отменяем text-transform на 'none'
-  text-transform: none !important; // Используем !important, чтобы перебить специфичность .table th
+  // Remove uppercase styling so headings keep their original text case.
+  text-transform: none !important; // !important is used to beat the more specific Bootswatch .table th rule
 }
 
 // ===========================================================================
-// Переопределение отступов ячеек таблицы
+// TABLE CELL SPACING: Restore the normal Bootstrap cell padding.
 // ===========================================================================
 .table {
   th,
   td {
-    // Возвращаем padding к стандартным значениям Bootstrap
-    // Они обычно определяются через $table-cell-padding-y и $table-cell-padding-x,
-    // которые по умолчанию $spacer * .5.
-    padding: $table-cell-padding-y $table-cell-padding-x !important; // Используем !important для перебития
+    // Restore standard Bootstrap cell padding.
+    // Bootstrap normally derives both values from its spacing scale.
+    // The normal size is one half of $spacer on each side.
+    padding: $table-cell-padding-y $table-cell-padding-x !important; // !important overrides the later Bootswatch cell-padding rule
 
-    // Убедимся, что $table-cell-padding-y и $table-cell-padding-x имеют стандартные значения
-    // Это на случай, если бы они были переопределены где-то еще в Lux's variables,
-    // но в _variables -lux.scss они не менялись. Включено для надежности.
-    // Если эти переменные не определены в Bootstrap, это не вызовет проблем,
-    // но если они определены, они будут соответствовать стандарту.
+    // Keep Bootstrap default cell padding if no earlier source defined it.
+    // This protects against a theme layer that changed these values earlier.
+    // The current source did not change them, but the fallback makes the intent explicit.
+    // The !default flag leaves an existing value untouched.
+    // If Bootstrap defines them, this block keeps the standard spacing.
     $table-cell-padding-y: ($spacer * .5) !default;
     $table-cell-padding-x: ($spacer * .5) !default;
   }
 
-  // Для маленьких таблиц (.table-sm)
+  // COMPACT TABLES: .table-sm uses a smaller padding scale.
   &-sm {
     th,
     td {
-      // Возвращаем padding к стандартным значениям Bootstrap для .table-sm
-      // Они обычно определяются через $table-cell-padding-y-sm и $table-cell-padding-x-sm,
-      // которые по умолчанию $spacer * .25.
-      padding: $table-cell-padding-y-sm $table-cell-padding-x-sm !important; // Используем !important
+      // Restore standard Bootstrap cell padding. for .table-sm
+      // Bootstrap normally derives both compact values from the spacing scale.
+      // The compact size is one quarter of $spacer on each side.
+      padding: $table-cell-padding-y-sm $table-cell-padding-x-sm !important; // !important overrides the Bootswatch compact-table padding
 
-      // Убедимся, что $table-cell-padding-y-sm и $table-cell-padding-x-sm имеют стандартные значения
+      // Keep compact Bootstrap cell padding if no earlier source defined it.
       $table-cell-padding-y-sm: ($spacer * .25) !default;
       $table-cell-padding-x-sm: ($spacer * .25) !default;
     }
@@ -11181,20 +11241,20 @@ th {
 }
 
 // ===========================================================================
-// Переопределение цвета границы таблицы (если вы еще не сделали это в другом файле)
+// TABLE BORDER COLOR: Optional location for a global border-color override.
 // ===========================================================================
-// Если вы хотите также вернуть цвет границы к стандартному Bootstrap
-// (отменяя rgba(0, 0, 0, .05) из Lux's _variables -lux.scss)
+// Uncomment the next variable if you want the standard Bootstrap border color
+// instead of the faint rgba(0, 0, 0, .05) value from the Bootswatch variables.
 // $table-border-color: var(--#{$prefix}border-color) !default;
-// Это правило лучше поместить в ваш файл с переменными (_custom_variables.scss),
-// который импортируется после Lux's _variables -lux.scss, но до _bootswatch.scss.
-// Если оно уже есть там, дублировать не нужно.
+// Prefer placing this variable in the custom-variable section,
+// after the Bootswatch variables and before the Bootswatch component styles.
+// Do not define it twice if it is already set earlier.
 
 // ==================================================================================================================================================================
 
 
 /* normalizer bootswatch */
-/* bootswatch ломает тему свою */
+/* The Bootswatch layer overrides earlier choices; local rules below restore the intended values. */
 .btn {
     font-size: $font-size-base;
 }
@@ -11222,7 +11282,8 @@ th {
 }
 
 // ============================================================
-// [включено: _my_dark.scss]
+// SOURCE SECTION: _my_dark.scss
+// PURPOSE: Local dark-mode rules. Hard-coded colors need an explicit dark value because Sass colors do not switch at runtime.
 // ============================================================
 // _my_dark.scss
 
@@ -11851,7 +11912,8 @@ color: $gray-700;
 
 
 // ============================================================
-// [включено: _button-fix.scss]
+// SOURCE SECTION: _button-fix.scss
+// PURPOSE: Restores visible hover and pressed states for primary buttons.
 // ============================================================
 // =========================================================================
 // BUTTONS: PRIMARY VISUAL FEEDBACK FIX
@@ -11895,15 +11957,16 @@ color: $gray-700;
 }
 
 // ============================================================
-// [включено: _form-fix.scss]
+// SOURCE SECTION: _form-fix.scss
+// PURPOSE: Adjusts floating labels for empty, filled, autofilled, disabled, light, and dark states.
 // ============================================================
 // form-fix.scss
-// Исправление для form-floating labels в Lux теме
-// Берем расположение из _floating-labels.scss но УБИРАЕМ ::after прямоугольник
-// Label - это подсказка (вторичный текст), используем $body-secondary-color
+// FIX: Keep floating labels readable in this theme.
+// Keep Bootstrap label position, but remove its ::after background patch.
+// A floating label is secondary text, so use a muted text color.
 
 // ============================================================================
-// СВЕТЛЫЙ РЕЖИМ
+// LIGHT MODE
 // ============================================================================
 
 .form-floating {
@@ -11914,19 +11977,19 @@ color: $gray-700;
   >.form-select {
     ~label {
 
-      // Убираем ::after прямоугольник
+      // Remove the small background patch behind the floated label.
       &::after {
         display: none !important;
         content: none !important;
       }
 
-      // Label - вторичный текст (подсказка)
+      // Keep the label in the secondary-text role.
       color: $gray-600 !important;
 
     }
   }
 
-  // Для webkit autofill
+  // Handle WebKit autofill, which can float the label without a user focus event.
   >.form-control:-webkit-autofill {
     ~label {
       &::after {
@@ -11938,12 +12001,12 @@ color: $gray-700;
     }
   }
 
-  // Обычный label (не focus/filled)
+  // Label before focus and before a value is entered.
   >label {
     color: $gray-600 !important;
   }
 
-  // Disabled states
+  // Disabled controls use the same label treatment.
   > :disabled~label,
   >.form-control:disabled~label {
     &::after {
@@ -11953,7 +12016,7 @@ color: $gray-700;
 }
 
 // ============================================================================
-// ТЕМНЫЙ РЕЖИМ
+// DARK MODE
 // ============================================================================
 
 @include color-mode(dark) {
@@ -11997,7 +12060,8 @@ color: $gray-700;
 }
 
 // ============================================================
-// [включено: _btn-outline.scss]
+// SOURCE SECTION: _btn-outline.scss
+// PURPOSE: Adjusts outline-button borders, hover, pressed, and focus behavior after earlier button layers.
 // ============================================================
 // =========================================================================
 // BUTTONS: TOTAL HEIGHT UNIFICATION FIX
@@ -12005,9 +12069,9 @@ color: $gray-700;
 // The "stepping" issue happens because Outline buttons have a 2px border 
 // while Solid buttons (in this config) effectively have 0px. 
 //
-// Этот глобальный override конфликтует со стандартной логикой Bootstrap:
-// ломает .border-0, навязывает рамку там, где ее быть не должно, и вмешивается
-// в кастомные button variants. Оставлен закомментированным как reference.
+// This global override conflicts with Bootstrap normal component behavior:
+// it breaks .border-0, adds borders where none are wanted, and interferes
+// with custom button variants. It stays commented out as a reference only.
 //
 // .btn:not(.btn-link):not(.border-0) {
 //     // 1. Force identical 2px borders for ALL variants
@@ -12020,18 +12084,18 @@ color: $gray-700;
 // }
 
 // 3. Solid Buttons
-// Прежний override принудительно приравнивал border-color к bg/hover-bg/active-bg
-// для всех solid-кнопок. Это давало лишние рамки и нежелательные hover-border
-// состояния, особенно на карточках товаров.
+// The previous override forced every solid button border to match its background
+// in every state. This added unwanted borders and hover-border changes
+// that were especially visible on product cards.
 //
-// Нам достаточно общей унификации border-width выше; цвета рамок оставляем
-// нативной логике Bootstrap/Bootswatch и дальнейшим точечным fix-слоям.
+// The shared border-width setting above is enough. Leave border colors
+// to Bootstrap and Bootswatch unless a specific component needs a correction.
 
 // 4. Outline Buttons: Keep Lux styling but fix defaults
 [class*="btn-outline-"] {
     font-weight: 500;
-    // Solid buttons визуально "отзываются" на клик заметнее за счет смены state.
-    // Для outline-кнопок добавляем такой же легкий pressed-feedback без ломания палитры.
+    // Solid buttons already show a pressed state by changing their colors.
+    // Apply a subtle pressed effect to outline buttons without replacing their palette.
     transition: color .15s ease-in-out,
                 background-color .15s ease-in-out,
                 border-color .15s ease-in-out,
@@ -12048,10 +12112,10 @@ color: $gray-700;
 
 // 5. Individual Outline Polish (Primary/Dark Mode)
 
-// FIX: Removing the hardcoded "dirty" gray halo on focus
-// The original Lux theme (_bootswatch.scss, line 118) forces a specific 
-// gray box-shadow only for the Secondary button. This creates a messy 
-// "double border" effect and breaks visual consistency with other buttons.
+// FIX: Remove the hard-coded gray focus shadow from outline-secondary buttons.
+// The Bootswatch layer forces a gray shadow on this one button variant.
+// That shadow differs from the other button focus rings and looks like a second border.
+// The rule below removes it, but also removes a visible keyboard-focus indicator.
 .btn-outline-secondary:focus {
     box-shadow: none !important;
 }
@@ -12088,5 +12152,57 @@ color: $gray-700;
 
 
 // ============================================================
-// конец theme.scss
-// ============================================================
+// END OF THEME.SCSS STYLE RULES
+
+// ============================================================================
+// POST-BOOTSTRAP WORKAROUNDS — WHY THESE RULES EXIST
+// Documentation only: these notes emit no CSS and do not change behavior.
+// ============================================================================
+//
+// 1. Sass variables are compile-time values.
+//    Set them before Bootstrap component imports. Bootstrap variables marked !default
+//    only fill in missing settings; an earlier value wins. Changing a Sass value
+//    after component CSS is generated cannot update that CSS.
+//
+// 2. CSS custom properties are runtime values; Sass variables are not.
+//    Properties such as --bs-body-color can change under data-bs-theme at runtime.
+//    A hard-coded Sass color cannot switch by itself. Every literal surface that
+//    must work in both modes needs a matching rule for the other color mode.
+//
+// 3. Import order and selector specificity are easy to get wrong.
+//    Bootswatch runs after Bootstrap and can replace component values. A later rule
+//    must use an equally specific selector or a narrowly scoped !important.
+//    Broad !important rules can also defeat utility classes and custom variants.
+//
+// 4. Floating labels use a pseudo-element on purpose.
+//    Bootstrap positions the label above the field and uses label::after to paint a
+//    small patch over the field border. Removing that patch keeps the label simple,
+//    but focus, filled, autofill, disabled, and dark-mode selectors must stay in sync.
+//    The label must remain a following sibling of the form control.
+//
+// 5. Button borders affect the rendered outer height.
+//    This source sets the shared input/button border width to zero while Bootswatch
+//    gives outline buttons a thicker border. That mismatch can make variants look
+//    uneven. The old global 2px override stays commented out because it also overrides
+//    .border-0, link buttons, and custom button variants.
+//
+// 6. Focus shadows are outside the border box.
+//    Bootstrap uses box-shadow for the focus ring, so the ring does not change the
+//    measured width or height. The outline-secondary rule removes a gray double ring,
+//    but also weakens keyboard focus. If revisited, replace it with a clear visible ring.
+//
+// 7. Table resets must beat Bootswatch table selectors.
+//    Bootswatch adds typography and padding with nested selectors such as .table th.
+//    The local !important declarations restore the intended heading and cell spacing.
+//    Keep .table-sm separate so compact tables keep their smaller padding.
+//
+// 8. The Sass contrast threshold in the source is low.
+//    A 2.3:1 threshold does not guarantee WCAG AA contrast for normal text. Check each
+//    foreground/background pair directly; color-contrast() alone is not accessibility proof.
+//
+// 9. Large controls remain large after the spacing compromise.
+//    The 1.25rem vertical padding for *-lg controls is much larger than usual Bootstrap
+//    large-control padding. This is a retained design choice, not a Bootstrap defect.
+//
+// These notes explain the overrides. They do not alter any rule above.
+// ==========================================================================
