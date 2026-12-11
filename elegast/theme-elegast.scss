@@ -1,13 +1,13 @@
-// Elegast: Lux-inspired Bootstrap 5 theme.
+// Elegast standalone Bootstrap 5 theme.
 // Bootstrap core is imported unchanged; theme tokens and component corrections live here.
 // Build with the adjacent build.bat (Bootstrap is pinned to 5.3.9).
 
-// Preserve the original Lux typeface. The system stack below remains the offline fallback.
+// Use Nunito Sans as the primary typeface, with a system stack as the offline fallback.
 @import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;500;600;700&display=swap");
 
 @import "bootstrap/scss/functions";
 
-// Lux palette: restrained neutrals and the original status hues.
+// Elegast palette: restrained neutrals and clear status hues.
 $white: #fff;
 $gray-100: #f8f9fa;
 $gray-200: #f7f7f9;
@@ -31,8 +31,8 @@ $green: #4bbf73;
 $teal: #20c997;
 $cyan: #1f9bcf;
 
-// Keep Lux's black primary and status colors. Secondary is a readable text color;
-// the secondary button is styled separately to retain Lux's pale button surface.
+// Keep a black primary and clear status colors. Secondary is a readable text color;
+// the secondary button is styled separately to retain a pale button surface.
 $primary: $black;
 $secondary: #6c757d;
 $success: $green;
@@ -66,7 +66,7 @@ $h4-font-size: 1.25rem;
 $h5-font-size: 1rem;
 $h6-font-size: .875rem;
 
-// Keep the familiar compact Lux controls while giving solid and outline buttons
+// Keep compact controls while giving solid and outline buttons
 // identical border geometry and keeping Bootstrap's normal control states intact.
 $input-btn-border-width: 1px;
 $input-btn-padding-y: .5625rem;
@@ -340,7 +340,7 @@ $toast-header-background-color: transparent;
   color: var(--bs-body-color);
 }
 
-// Lux typography without the old excessive letter spacing on paragraphs and tables.
+// Keep typography compact without excessive letter spacing on paragraphs and tables.
 body {
   letter-spacing: normal;
 }
@@ -778,7 +778,7 @@ a:hover {
   border-color: var(--bs-border-color);
 }
 
-// Keep Lux tables roomy while preserving Bootstrap's standard .table-sm.
+// Keep tables roomy while preserving Bootstrap's standard .table-sm.
 .table > :not(caption) > * > * {
   padding: .75rem;
 }

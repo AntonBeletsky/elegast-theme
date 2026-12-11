@@ -1,10 +1,10 @@
 {
-  "name": "elegast-lux-gpt-theme",
+  "name": "elegast-theme",
   "version": "1.0.0",
   "private": true,
-  "description": "Lux-inspired Bootstrap 5 theme with light and dark color modes",
+  "description": "Bootstrap 5 theme with light and dark color modes",
   "scripts": {
-    "build": "sass --quiet-deps --silence-deprecation=import --load-path=node_modules --no-source-map --style=expanded theme-lux-gpt.scss theme-lux-gpt.css"
+    "build": "sass --quiet-deps --silence-deprecation=import --load-path=node_modules --no-source-map --style=expanded theme-elegast.scss theme-elegast.css"
   },
   "devDependencies": {
     "bootstrap": "5.3.9",
