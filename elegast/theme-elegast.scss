@@ -36,7 +36,8 @@ $teal: #20c997;
 $cyan: #1f9bcf;
 
 // Keep a black primary and clear status colors. Secondary is a readable text color;
-// the secondary button is styled separately to retain a pale button surface.
+// the secondary button is styled separately to retain its dedicated surface.
+// Dark-mode selection, control, and focus accents are assigned independent tokens.
 $primary: $black;
 $secondary: #6c757d;
 $success: $green;
@@ -131,6 +132,8 @@ $toast-header-background-color: transparent;
 [data-bs-theme="light"] {
   color-scheme: light;
 
+  // Brand fill stays black. Text, selected states, controls, and keyboard focus
+  // have separate roles so Bootstrap utilities do not reuse one color blindly.
   --elegast-primary-contrast: #{$white};
   --elegast-primary-contrast-rgb: 255, 255, 255;
   --elegast-primary-text-rgb: 0, 0, 0;
@@ -257,6 +260,8 @@ $toast-header-background-color: transparent;
 [data-bs-theme="dark"] {
   color-scheme: dark;
 
+  // The brand remains black; gray selection and blue control/focus accents stay
+  // visible against the dark surface without changing the primary button/header.
   --elegast-primary-contrast: #{$white};
   --elegast-primary-contrast-rgb: 255, 255, 255;
   --elegast-primary-text-rgb: 173, 181, 189;
@@ -801,9 +806,8 @@ a:hover {
 }
 
 // 11.3 Semantic text and link utilities
-// Bootstrap's .text-* and .link-* utilities use !important and their status RGB
-// is shared with filled backgrounds. These existing mode-specific colors keep
-// status copy readable without changing the solid button or badge palette.
+// Bootstrap's .text-* and .link-* utilities use !important. Map status copy,
+// muted copy, primary text, and primary links to their own semantic tokens.
 @each $status in success, info, warning, danger {
   .text-#{$status} {
     color: rgba(var(--elegast-#{$status}-text-rgb), var(--bs-text-opacity, 1)) !important;
@@ -879,7 +883,7 @@ a:hover {
 
 // 11.5 Primary runtime contrast
 // Bootstrap can compute utility foregrounds at Sass time. Keep the primary
-// foreground explicitly paired with the runtime black primary surface.
+// foreground explicitly paired with the black primary surface in either mode.
 .text-bg-primary,
 .badge.bg-primary,
 .progress-bar.bg-primary {
@@ -934,9 +938,9 @@ a:hover {
 }
 
 // 11.9 Light surfaces inside dark color mode
-// Fixed light backgrounds do not switch Bootstrap's inherited semantic colors.
-// Restore the light-mode text, link, form, and outline-control tokens inside
-// those surfaces. Same-element and nested fixed-light utilities are both covered.
+// Fixed light backgrounds do not switch inherited semantic colors. Restore the
+// light-mode primary, text, link, form, focus, and outline tokens inside them.
+// Same-element and nested fixed-light utilities are both covered.
 :is(
   [data-bs-theme="dark"] .bg-light,
   [data-bs-theme="dark"] .bg-white,
@@ -953,6 +957,8 @@ a:hover {
   --bs-emphasis-color-rgb: 26, 26, 26;
   --bs-primary: #{$black};
   --bs-primary-rgb: 0, 0, 0;
+  --bs-primary-bg-subtle: #f2f2f2;
+  --bs-primary-border-subtle: #{$gray-500};
   --bs-secondary-color: #626a70;
   --bs-secondary-color-rgb: 98, 106, 112;
   --bs-tertiary-color: #6c727d;
@@ -973,10 +979,6 @@ a:hover {
   --bs-form-invalid-color: #b02a37;
   --bs-form-invalid-border-color: #d9534f;
   --bs-primary-text-emphasis: #{$gray-900};
-  --bs-primary: #{$black};
-  --bs-primary-rgb: 0, 0, 0;
-  --bs-primary-bg-subtle: #f2f2f2;
-  --bs-primary-border-subtle: #{$gray-500};
   --elegast-primary-contrast: #{$white};
   --elegast-primary-contrast-rgb: 255, 255, 255;
   --elegast-primary-text-rgb: 0, 0, 0;
